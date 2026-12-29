@@ -1,0 +1,52 @@
+name: Fout melden / Report a bug
+description: Er werkt iets niet zoals verwacht. / Something does not work as expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bedankt om dit te melden! Nederlands of Engels is allebei goed. / Dutch or English are both fine.
+
+        **Deel geen namen, foto's of andere gegevens van kinderen, en nooit je oudercode.** / Never share children's data or your parent code.
+        Gaat het om een veiligheidslek? Lees dan eerst [SECURITY.md](https://github.com/Nivio-SylvioDG/nivio.ai.KidsLauncher/blob/main/SECURITY.md).
+  - type: textarea
+    id: wat
+    attributes:
+      label: Wat gaat er mis? / What goes wrong?
+      description: Vertel ook wat je had verwacht. / Also tell us what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: stappen
+    attributes:
+      label: Hoe kunnen we het nadoen? / Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Tik op ...
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: toestel
+    attributes:
+      label: Toestel / Device
+      placeholder: Samsung Galaxy Tab A9+
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android-versie / Android version
+      placeholder: "16"
+    validations:
+      required: true
+  - type: input
+    id: versie
+    attributes:
+      label: Versie van KidsLauncher / KidsLauncher version
+      placeholder: "1.0"
+  - type: textarea
+    id: beeld
+    attributes:
+      label: Schermafbeelding / Screenshot
+      description: Kijk na dat er geen naam van een kind op staat. / Make sure no child's name is visible.

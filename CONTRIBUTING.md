@@ -4,9 +4,17 @@ Fijn dat je wilt helpen! You are welcome to write issues and pull requests in Du
 
 - **Fout gevonden?** Maak een issue met je toestel, je Android-versie en de stappen. Zet er geen namen of foto's van kinderen in.
 - **Nieuw idee?** Maak eerst een issue, zodat we het samen kunnen bekijken.
+- **Veiligheidslek?** Meld het niet openbaar, maar volg [SECURITY.md](SECURITY.md).
 - **Pull request:** houd hem klein en lees eerst [Regels bij aanpassingen](README.md#regels-bij-aanpassingen).
 
-Voer dit uit voor je iets instuurt:
+## Een aanpassing insturen
+
+1. Maak een fork van dit project en daarin een nieuwe branch.
+2. Maak je aanpassing en voer de tests hieronder uit.
+3. Open een pull request naar `main` en vul de checklist in.
+4. GitHub test je aanpassing. De beheerder bekijkt ze en voegt ze samen.
+
+Voor iedereen geldt de [gedragscode](CODE_OF_CONDUCT.md).
 
 ```sh
 python3 scripts/test.py

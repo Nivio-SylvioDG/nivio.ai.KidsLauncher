@@ -1,0 +1,23 @@
+name: Idee / Feature request
+description: Een nieuw spel, een verbetering of een vertaling. / A new game, improvement or translation.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idee
+    attributes:
+      label: Wat is je idee? / What is your idea?
+    validations:
+      required: true
+  - type: textarea
+    id: waarom
+    attributes:
+      label: Wie helpt dit, en hoe? / Who does this help, and how?
+      description: Vermeld bij een spel ook de leeftijd en wat een kind ervan leert. / For a game, mention the age and what a child learns.
+    validations:
+      required: true
+  - type: checkboxes
+    id: meewerken
+    attributes:
+      label: Meewerken / Contributing
+      options:
+        - label: Ik wil dit zelf maken. / I would like to build this myself.
