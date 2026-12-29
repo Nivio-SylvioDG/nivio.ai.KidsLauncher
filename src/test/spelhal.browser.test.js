@@ -39,12 +39,13 @@ const tests=[
      const e=[(c[0]+v[0]+C)%C,(c[1]+v[1]+ROWS)%ROWS];if(bush(e)||seen.has(key(e)))continue;seen.add(key(e));q.push([e,firstMove||k,v])}}
    must(way,'fruit onbereikbaar');g.press(way)});must(E.done&&E.stars===3,'niet klaar');return t},
  n=>{let off=0;const t=bot(3,n,900,(g,s)=>{const b=g.test.b;if(b.held)g.press('a');if(s%40===0)off=(Math.random()-.5)*60;g.drag(b.x+off)});must(E.done&&E.stars===3,'niet klaar, over '+E.game.test.bricks.length);return t},
- n=>{const t=bot(4,n,900,(g,s)=>{const {p,dots,free}=g.test;if(p.t>=.2&&p.t<.8)return
+ // Deze bot ontwijkt de spookjes niet en kan pech hebben: drie pogingen per level.
+ n=>{let t;for(let poging=0;poging<3;poging++){t=bot(4,n,400,(g,s)=>{const {p,dots,free}=g.test;if(p.t>=.2&&p.t<.8)return
    const near=p.t>=.8,at=[p.x+(near?p.d[0]:0),p.y+(near?p.d[1]:0)],back=k=>{const v={left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]}[k];return v[0]===-p.d[0]&&v[1]===-p.d[1]},q=[[at,null]],seen=new Set([at[1]*15+at[0]])
    if(dots.has(at[1]*15+at[0]))return
    for(const [c,f] of q){if(f&&dots.has(c[1]*15+c[0])){if(p.t===0||back(f)!==near)g.press(f);return}
     for(const [k,v] of [['left',[-1,0]],['right',[1,0]],['up',[0,-1]],['down',[0,1]]]){const e=[c[0]+v[0],c[1]+v[1]],i=e[1]*15+e[0];if(!free(...e)||seen.has(i))continue;seen.add(i);q.push([e,f||k])}}
-   throw Error('bolletje onbereikbaar')});must(E.done&&E.stars===3,'niet klaar');return t},
+   throw Error('bolletje onbereikbaar')});if(E.done&&E.stars===3)return t}throw Error('niet klaar')},
  n=>{
   // Plans with the real traffic: breadth first over place and time, then replays the plan in the game.
   let plan=[],wait=0

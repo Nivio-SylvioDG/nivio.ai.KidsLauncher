@@ -38,7 +38,7 @@ for(let l=0;l<5;l++){
 changeAge(3)
 
 profiles.push({...newProfile('Eva',6),character:2,apps:[1]})
-for(const f of [parents,choosePlayer,settings,approve,editProfile,progressReport,profileList,desktop,parentCheck,soundCredits]){
+for(const f of [parents,choosePlayer,settings,approve,editProfile,progressReport,profileList,desktop,parentCheck]){
  f();closeParentScreens();checkDemo(screenBox.querySelector('.world')&&active===0&&!allowed().length)
 }
 for(const f of [editProfile,progressReport,profileList]){

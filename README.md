@@ -97,8 +97,4 @@ Maak eenmalig een sleutel met `keytool` en zet de gegevens in `keystore.properti
 
 [GPL-3.0-or-later](LICENSE). Je mag KidsLauncher gebruiken, aanpassen en verspreiden. Verspreid je een aangepaste versie, geef dan ook de broncode vrij onder dezelfde licentie.
 
-De negen figuurtjes zijn gemaakt met OpenAI Codex.
-
-## Geluidsbronnen
-
-De app wekt muziek en geluidjes zelf op. De waterdruppel is van [bolkmar op Freesound](https://freesound.org/s/451126/) (CC0).
+De negen figuurtjes zijn gemaakt met OpenAI Codex. Muziek en geluidjes wekt de app zelf op.

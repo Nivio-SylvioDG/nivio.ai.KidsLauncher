@@ -6,6 +6,9 @@ const RASTER='<svg viewBox="0 0 24 24" aria-hidden="true" style="width:2.8cqw;he
 const LOPER='<svg viewBox="0 0 24 32" aria-hidden="true"><path d="M5 4h14v3c0 5-6 6-6 9s6 4 6 9v3H5v-3c0-5 6-6 6-9S5 12 5 7z" fill="#ffcf6b" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>'
 const css=document.createElement('style')
 css.textContent=`
+#screen .pager:has(.appKnop){gap:1cqw}
+#screen .pager:has(.appKnop) button{font-size:2.1cqw;padding:0 1.3cqw;white-space:nowrap}
+.world.apps .say{font-size:2.05cqw;padding-inline:1.7cqw}
 #screen .pager .appKnop{display:flex;flex-direction:row;align-items:center;gap:.8cqw}
 #screen .pager .appKnop:not(:active){background:#1f6fb8;color:#fff}
 #screen .world.apps .tile{gap:.4cqw;padding:.8cqw .6cqw}
