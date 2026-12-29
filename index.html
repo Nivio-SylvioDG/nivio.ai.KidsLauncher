@@ -1,0 +1,1829 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Op avontuur</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-content:center;background:#e8e4da;color:#111;font-family:"Arial Rounded MT Bold",ui-rounded,"Arial",sans-serif;font-weight:900}
+main{width:min(96vw,147svh,1020px);container-type:inline-size}
+#screen{aspect-ratio:5/3;position:relative;background:#fafaf7;border-radius:1.6cqw;box-shadow:0 0 0 1.5cqw white,0 1cqw 0 1.6cqw #d1cec6,0 3cqw 5cqw #34281138,inset 0 0 1cqw #0002;overflow:hidden;font-size:4cqw;padding:2.5cqw;display:flex;flex-direction:column;gap:2cqw;text-align:center}
+button{color:inherit;background:transparent;font:inherit;cursor:pointer;border:.58cqw solid;border-radius:2.6cqw;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:.5cqw;touch-action:manipulation;min-width:0;line-height:1.1}
+button:focus-visible{outline:.4cqw dashed;outline-offset:.25cqw}
+@media(hover:hover){button:hover{background:#e5e5df}}
+button:active,.chosen{background:#111;color:white;border-color:#111}
+svg{height:1.5em;width:1.5em;display:inline-block;vertical-align:middle}
+.home{display:grid;grid-template-columns:30% 1fr 1fr;gap:2cqw;height:100%}
+.home>button{font-size:4.7cqw;gap:1cqw;letter-spacing:-.15cqw}
+.home svg{width:24cqw;height:13cqw}
+aside{grid-row:span 2;display:grid;place-content:center;position:relative;line-height:1;font-size:4.8cqw;letter-spacing:-.2cqw}
+.plain{border:0;background:transparent!important;color:#111;padding:0}
+#star{position:absolute;top:0;left:10cqw;width:8cqw;height:8cqw;pointer-events:none}
+header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:2cqw}
+header{height:7cqw;letter-spacing:-.1cqw}
+header button{width:7cqw;height:7cqw;border-width:.4cqw;border-radius:2cqw}
+header svg{width:4cqw;height:4cqw}
+.row{flex:1;justify-content:center;min-height:0}
+.row>button{flex:1;height:100%}
+.answers button{flex-direction:row;gap:1cqw}.answers{flex:none;height:13cqw;font-size:7cqw}
+.grid{flex:1;display:grid;gap:1.6cqw;min-height:0;grid-auto-rows:1fr}
+.grid button{font-size:6cqw}
+.grid svg{height:10cqw;width:10cqw}
+.objects{display:grid;gap:1cqw;place-items:center;flex:1;justify-content:center}
+.objects svg{width:1em;height:1em}
+footer{margin-top:4cqw;font:600 14px system-ui;color:#524f46}
+footer button{border:0;padding:8px;flex-direction:row;gap:6px;border-radius:8px}
+small{font-size:3cqw}
+@media(max-aspect-ratio:4/5){main{width:96vw} footer{font-size:12px}}
+
+.home{height:44cqw;grid-template-rows:repeat(2,1fr)}
+.home>button{font-size:3.6cqw;gap:.7cqw}
+.home svg{height:11cqw}
+.home aside{font-size:4cqw}
+#friend{width:27cqw;height:32cqw}
+#star svg{width:6cqw;height:6cqw}
+.buddy svg{width:25cqw;height:25cqw}
+nav{display:flex;gap:1.5cqw;height:9cqw}
+nav button,.switches button{flex:1;font-size:3.3cqw;border-width:.4cqw}
+[aria-pressed=true]{color:white;background:#111;border-color:#111}
+[aria-pressed=true]:hover{background:#333}
+.task{flex:1;display:flex;align-items:center;justify-content:center;gap:2cqw;font-size:8cqw}
+.picture svg{width:19cqw;height:19cqw}
+.series svg{width:11cqw;height:11cqw}
+.answers span svg{width:1em;height:1em}
+.answers button{font-size:5.7cqw}
+.grid.dense svg{height:7cqw;width:7cqw}
+header #title{font-size:3.8cqw}
+small{font-size:2.6cqw}
+
+.home+nav{gap:1cqw}
+.home+nav button{font-size:2.85cqw}
+footer{justify-content:flex-end}
+.lineup{display:flex;align-items:center;justify-content:center;gap:2cqw;flex:1}
+.lineup svg,.slot{width:12cqw;height:12cqw}
+.slot{border:.45cqw dashed;border-radius:2cqw;display:grid;place-items:center}
+.step{font-size:6cqw;flex:1;height:100%}
+.step svg{width:10cqw;height:10cqw}
+.keypad{grid-template-columns:repeat(5,1fr);flex:2}
+.keypad button{font-size:4.5cqw}
+output{width:13cqw}
+
+.home+nav .moon{flex:none;width:8cqw}
+header .moon{width:6cqw;height:6cqw}
+#lock:not([hidden]){position:absolute;inset:0 0 auto;aspect-ratio:5/3;background:#fafaf7;border-radius:1.6cqw;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2cqw;font-size:4cqw}
+main{position:relative}
+#sleepText{font-size:3.3cqw;max-width:94cqw;text-align:center;overflow-wrap:anywhere}
+#sleepFriend{display:flex}
+#wake{font-size:3cqw;padding:2cqw 4cqw;user-select:none;-webkit-touch-callout:none;touch-action:none}
+.delayRow{display:flex;gap:2cqw;align-items:center;font-size:3cqw}
+.delayRow select{flex:1;min-width:0;font:inherit;color:inherit;background:white;border:.4cqw solid;border-radius:1.5cqw;padding:.6cqw 2cqw}
+
+#manage,.children button{font-size:3cqw;padding:1cqw}
+#screen:has(#manage){gap:1.4cqw}
+.children,#childForm{display:flex;flex-direction:column;gap:1.5cqw;flex:1;overflow:auto;padding:.6cqw}
+.children button{min-height:8cqw;flex-shrink:0}
+#childForm{font-size:3cqw;text-align:left}
+#childForm input,#childForm select{font:inherit;background:white;color:inherit;padding:1cqw;border:.4cqw solid;border-radius:1cqw}
+#childForm button{margin-top:auto;min-height:7cqw}
+.greeting{display:block;max-width:28cqw;overflow-wrap:anywhere;letter-spacing:0}
+.home>button{position:relative}
+.home>button small{position:absolute;top:.4cqw;right:1cqw;font-size:2cqw;letter-spacing:0;background:#fafaf7;color:#111;border-radius:1cqw}
+
+#screen:has(.picker,.profiles,.keypad,#delay)+footer{visibility:hidden}
+.picker{justify-content:center;position:relative;font-size:5cqw}
+.picker .moon{position:absolute;right:0}
+.players,.playerNav{display:flex;justify-content:center;gap:2cqw}
+.players{flex:1;min-height:0}
+.players button{flex:1;max-width:36cqw;font-size:3.2cqw;overflow-wrap:anywhere;padding:1cqw}
+.players button>span:last-child{max-width:100%;line-height:1.04}
+.portrait{height:25cqw;width:20cqw;position:relative;display:grid;place-items:center}
+.portrait .buddy svg{width:20cqw;height:20cqw}
+.badge{position:absolute;bottom:0;right:0;background:white;color:black;border:.35cqw solid;border-radius:50%;padding:.5cqw;display:flex}
+.badge svg{width:6cqw;height:6cqw}
+.playerNav button{font-size:3cqw;min-width:9cqw;padding:1cqw 2cqw}
+.changePlayer{width:100%;line-height:1;letter-spacing:inherit}
+.changePlayer::before{content:"⇄";position:absolute;right:0;bottom:5cqw;font-size:2.6cqw}
+
+#screen:has(.keyboard)>:not(.keyboard){display:none}
+.keyboard{display:grid;grid-template-rows:9cqw repeat(4,1fr);gap:1cqw;height:100%}
+.keyboard>div{display:flex;gap:1cqw;align-items:stretch}
+.keyboard button{flex:1;border-width:.36cqw;border-radius:1.5cqw;font-size:3.5cqw}
+.keyboard .actions button{font-size:2.65cqw}
+.keyboard .actions button:last-child{background:#111;color:white}
+.keyboard output{flex:1;text-align:left;align-self:center;white-space:pre;font-size:3.4cqw}
+.keyboard small{align-self:center}
+.keyboard .wide{flex:1.6}
+#childName{cursor:pointer;caret-color:transparent}
+
+.buddy{display:inline-block;line-height:0}
+@media (prefers-reduced-motion:no-preference){
+ button{transition:scale 90ms ease-out}
+ button:active:not(:disabled){scale:.95}
+ .buddy svg{overflow:visible}
+ .buddy :is(.pupils,.pal,.hello-paw,.ears,.spark,.reach){transform-box:fill-box;transform-origin:center}
+ #friend .pose-wave .pupils,.players .pupils{animation:blink 4.7s infinite}
+ .players button:nth-child(2) .pupils{animation-delay:-2s}
+ .players button:nth-child(3) .pupils{animation-delay:-3.4s}
+ #friend .pose-wave .pal{transform-origin:50% 95%;animation:breathe 3.8s ease-in-out infinite}
+ .pose-wave .hello-paw{transform-origin:95% 85%;animation:wavePaw .36s ease-in-out 3}
+ .pose-wave .ears,.pose-jump .ears,.pose-think .ears{transform-origin:50% 90%;animation:flop .72s ease-in-out}
+ #friend .pose-wave .wings{animation:flutter .45s ease-in-out 5}
+ .pose-jump .spark{animation:pop .75s ease-out both}
+ .pose-think .pupils{animation:peek .95s ease-in-out}
+ .pose-point .reach{transform-origin:left center;animation:reach .85s ease-in-out}
+ .pose-sleep .pal{transform-origin:bottom;animation:breathe 2.6s ease-in-out infinite}
+ .pose-jump{animation:hop .76s ease-in-out}
+ .pose-think{animation:ponder .9s ease-in-out}
+ .pose-point{animation:showWay .8s ease-out}
+ #friend .pose-sleep{animation:doze .9s ease-in-out}
+}
+@keyframes blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.06)}}
+@keyframes wavePaw{50%{transform:rotate(-26deg)}}
+@keyframes breathe{50%{transform:scale(.985,1.035) translateY(-1px)}}
+@keyframes flop{30%{transform:rotate(-9deg) scaleY(.88)}63%{transform:rotate(6deg) scaleY(1.09)}}
+@keyframes flutter{50%{transform:scaleX(.88) scaleY(1.18)}}
+@keyframes peek{35%,70%{transform:translate(2px,-3px)}}
+@keyframes reach{50%{transform:scaleX(1.14)}}
+@keyframes pop{0%,100%{opacity:0;transform:scale(.4)}45%{opacity:1;transform:scale(1.08)}}
+@keyframes hop{16%{transform:translateY(3%) scale(1.09,.88)}45%{transform:translateY(-13%) rotate(7deg) scale(.96,1.04)}73%{transform:translateY(4%) scale(1.09,.91)}88%{transform:translateY(-2%)}}
+@keyframes ponder{50%{rotate:-11deg}}
+@keyframes showWay{45%{translate:4% 0;rotate:4deg}}
+@keyframes doze{50%{translate:0 3%;rotate:7deg}}
+#childForm[hidden]{display:none}
+.characters button[aria-pressed=true]{background:white;color:#111;box-shadow:inset 0 0 0 .65cqw currentColor}
+.characters button[aria-pressed=true]>span:last-child::before{content:"✓ "}
+.characterNav button:disabled{opacity:.35;cursor:default}
+.characterNav button{min-width:15cqw;font-size:4cqw}
+.characterNav button:nth-child(2){flex:1;font-size:3.4cqw}
+.profiles>span{font-size:3cqw}
+
+.profileActions{display:flex;gap:1.5cqw}
+.profileActions button{font-size:3cqw;padding:1cqw}
+#manage{flex:1}
+.profileActions button:last-child{width:26cqw}
+#screen:has(#reportChild){gap:1.3cqw}
+#reportChild{font:inherit;font-size:3cqw;color:inherit;background:white;border:.4cqw solid;border-radius:1cqw;padding:.7cqw;max-width:51cqw}
+.progressTable{width:100%;flex:1;border-collapse:collapse;font-size:2.9cqw;font-variant-numeric:tabular-nums}
+.progressTable th,.progressTable td{border-bottom:.2cqw solid;padding:.75cqw;text-align:center}
+.progressTable tr>:first-child{text-align:left}
+.progressTable thead{font-size:2.45cqw}
+.progressTable tbody th{font-weight:inherit}
+.reportNav{height:7cqw}
+.reportNav button{font-size:2.85cqw}
+
+.home+nav{align-items:center}
+.home+nav button{height:100%;font-size:4cqw}
+.home+nav span{flex:2;font-size:3cqw}
+.home>button{font-size:3.1cqw}
+.art svg{width:18cqw;height:18cqw}
+.shadow svg,.shadow svg *{fill:currentColor}
+.baby svg{width:7cqw;height:7cqw}
+.math,.series,.compare>div{display:flex;align-items:center;justify-content:center}
+.math svg{width:25cqw;height:18cqw}
+.compare svg{width:10cqw;height:10cqw}
+.split svg{height:15cqw;width:26cqw}
+.namePuzzle,.word{font-size:5cqw;overflow-wrap:anywhere;max-width:48cqw}
+.task{min-width:0}
+.task .picture svg{height:16cqw;width:16cqw}
+.answers button>svg{width:16cqw;height:10cqw}
+.maze{flex:1;min-height:0}
+.maze svg{height:100%;width:100%}
+.maze+.answers svg{transform:rotate(-90deg);height:8cqw;width:8cqw}
+.progressTable button{font-size:2.55cqw;border:0;padding:.6cqw;text-align:left}
+.progressTable td,.progressTable th{font-size:2.5cqw;padding:.4cqw}
+#category,#reportChild{max-width:48%;font-size:2.8cqw}
+.series svg{width:7.8cqw;height:9cqw}
+.task .sizeExample svg{width:1em;height:1em}
+.parity{display:flex;align-items:center;gap:1cqw;font-size:4cqw}
+.parity span{padding:.35cqw;border:.35cqw solid;border-radius:1cqw}
+.home+nav button:disabled{opacity:.35}
+.guide{position:relative;box-shadow:inset 0 0 0 .55cqw}
+.guide::before{content:'↓';position:absolute;left:1.6cqw;top:50%;transform:translateY(-50%);font-size:6cqw}
+.answers .rhyme{display:flex;align-items:center;font-size:3.3cqw;gap:.5cqw}
+.answers .rhyme svg{width:5cqw;height:5cqw}
+
+#screen{padding-block:3.6cqw 1.4cqw}
+#battery{position:absolute;z-index:1;right:2.6cqw;top:.5cqw;display:flex;align-items:center;gap:.7cqw;font-size:2.15cqw;line-height:2.6cqw;font-variant-numeric:tabular-nums}
+#battery i{position:relative;width:4.3cqw;height:2.1cqw;border:.25cqw solid;border-radius:.4cqw;padding:.18cqw;display:flex}
+#battery i::after{content:"";position:absolute;left:100%;top:24%;height:52%;width:.55cqw;background:currentColor}
+#battery b{background:currentColor;width:0}
+#batteryWarning{position:absolute;z-index:1;top:.4cqw;left:2.6cqw;font-size:2.3cqw;line-height:2.8cqw;border-radius:.5cqw;pointer-events:none}
+#batteryWarning.urgent{background:#111;color:white;padding-inline:1cqw}
+.companion{display:flex;position:relative;align-items:center;justify-content:center}
+.tired #star{visibility:hidden}
+.tired .companion::after{content:"Zzz";position:absolute;right:0;top:0;font-size:3cqw;rotate:12deg}
+.tired .companion .pose-sleep{animation:none!important}
+
+body{background:transparent;min-height:0;display:block;color:#203658;font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}
+main{width:100%;margin:auto;position:relative}
+#screen{box-shadow:none;background:linear-gradient(#d5f3ff,#fff9dd);border-radius:2cqw}
+footer{display:none}
+#screen button{border-width:.32cqw}
+#screen button:focus-visible{outline:.45cqw solid #482587;outline-offset:.25cqw}
+#screen button:not(.plain,.tile,.chosen,[aria-pressed=true]):not(:active){background:white}
+#screen:has(.world){padding:0;display:block}
+.world,.scene{position:absolute;inset:0;width:100%;height:100%}
+.world{isolation:isolate;color:#20355a}
+.scene{z-index:-1}
+.world h1{position:absolute;top:3.3cqw;left:34%;width:43%;margin:0;line-height:1.04;font-size:6.1cqw;letter-spacing:-.3cqw;transform:rotate(-4deg);color:#205cae;paint-order:stroke fill; -webkit-text-stroke:1.15cqw white;filter:drop-shadow(0 .55cqw #2869a955)}
+.world h1 b{display:block;color:#ff6946;font-size:8cqw;letter-spacing:-.4cqw}
+#screen #friend{position:absolute;top:2.8cqw;left:17%;width:19cqw;height:19cqw;border-radius:50%;background:#fff!important;box-shadow:0 .6cqw #388bc342;overflow:hidden;transform:rotate(-7deg)}
+#friend .companion{transform:scale(.68)}
+#friend svg{width:25cqw;height:25cqw}
+#screen .gate{position:absolute;right:2cqw;top:2cqw;width:5.6cqw;height:5.6cqw;border:0;border-radius:50%;color:#23518a;box-shadow:0 .4cqw #35548033}
+.shelf{position:absolute;top:25cqw;left:5%;width:90%;display:flex;justify-content:center;gap:2cqw}
+#screen .tile{position:relative;flex:0 0 21cqw;height:23cqw;background:linear-gradient(var(--top),var(--base));border:.52cqw solid white;border-radius:3.5cqw;box-shadow:0 .8cqw var(--rim),0 1.4cqw 1cqw #25452c40,inset 0 .45cqw #ffffff50;gap:.8cqw;font-size:2.75cqw;letter-spacing:-.1cqw;color:#192f54}
+.tile:nth-child(1){--top:#ffe878;--base:#ffbc37;--rim:#df852c}
+.tile:nth-child(2){--top:#9affdc;--base:#42ddba;--rim:#179e95}
+.tile:nth-child(3){--top:#ffbcc0;--base:#ff8494;--rim:#cf5676}
+.tile:nth-child(4){--top:#dfc4ff;--base:#b398ff;--rim:#8260cc}
+.tile svg{height:13cqw;width:17cqw;filter:drop-shadow(0 .4cqw .1cqw #44235933)}
+.tile>span:not(.shadow){height:5cqw;display:grid;place-items:center}
+.tile small{position:absolute;top:.7cqw;right:1cqw;background:white;border-radius:3cqw;padding:.3cqw .8cqw;font-size:1.7cqw}
+.world button:hover{translate:0 -.35cqw}
+.world button:active{translate:0 .4cqw}
+.pager{position:absolute;bottom:2.3cqw;left:0;width:100%;display:flex;align-items:center;justify-content:center;gap:1.4cqw}
+#screen .pager button{border:none;border-radius:5cqw;height:6cqw;min-width:6cqw;color:#234474;font-size:2.4cqw;box-shadow:0 .5cqw #245d6870;padding:0 1.6cqw}
+.pager i{width:1.25cqw;height:1.25cqw;background:#fff;border-radius:2cqw;box-shadow:0 .2cqw #36814f55}
+.pager i.on{background:#224a88;width:3cqw;outline:.25cqw solid #fff}
+#screen .pager button[aria-pressed=true]{background:#244888;color:white}
+.parent{display:grid;gap:.8cqw;font-size:2.6cqw;overflow:auto;padding:1cqw}
+.parent button,.parent label{display:flex;flex-direction:row;justify-content:space-between;border:.24cqw solid #aec5db;border-radius:1.8cqw;padding:1cqw 2cqw;background:white;align-items:center}
+.parent input{width:3cqw;height:3cqw;accent-color:#147060}
+.parent a{color:#264c98}.parent small{font-size:2cqw}
+#screen:has(.parent){background:#f1f6fc}
+#screen .desktop{background:linear-gradient(130deg,#142964,#784599,#fa9165);color:white;height:100%;display:grid;place-content:center;gap:4cqw;border-radius:2cqw}
+.desktop button{color:#203658;font-size:2.6cqw;padding:1.4cqw}
+@media(min-aspect-ratio:5/3){body:not(.embedded) main{max-width:166.66svh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[class^="picture-"] [fill="black"]{fill:#293963}
+.picture-beer path:first-of-type{fill:#e9a364}
+.picture-beer ellipse{fill:#ffdfaa}
+.picture-muis circle{fill:#ffb1c6}
+.picture-muis path:first-of-type{fill:#c4b8ff}
+.picture-koe rect{fill:#ffa6ab}
+.picture-hond path:nth-child(2){fill:#b8693b}
+.picture-appel path:last-child,.picture-heel path:last-child{fill:#48be68}
+.picture-hart path{fill:#ff5984}
+.picture-bloem circle{fill:#ffdb45}
+.picture-buddy [fill="black"]{fill:#302956}
+.picture-buddy .feet,.picture-buddy .accent [fill="black"]{fill:var(--accent)}
+.picture-buddy .accent{fill:var(--accent)}
+.picture-buddy .patch{fill:#ffefcf}
+.picture-buddy .patch path{fill:#302956}
+.shadow svg,.shadow svg *{fill:#303366!important;stroke:#303366!important}
+#wake{position:relative;overflow:hidden}
+#wake.holding::after{content:"";position:absolute;inset:auto 0 0;height:.8cqw;background:#2c94aa;transform-origin:left;animation:wakeProgress 2s linear forwards;pointer-events:none}
+@keyframes wakeProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#wake.holding::after{height:.6cqw}}
+.retry{display:block;font-size:1.75cqw;color:#803d24;letter-spacing:0}
+header small:has(.retry){font-size:2.2cqw;line-height:1.15}
+#screen .characters button[aria-pressed=true]{background:#dcf7ed;color:#144a59;box-shadow:inset 0 0 0 .4cqw #21887e}
+#screen :is(nav,.switches,.children) button[aria-pressed=true]{background:#224a88;color:white;border-color:#224a88}
+
+/* ===== Speelse indeling (v2) ===== */
+*{-webkit-tap-highlight-color:transparent}
+#screen button:focus:not(:focus-visible){outline:none}
+/* op de tablet staat het scherm vast: niets om te verschuiven, ook niet per ongeluk */
+html:has(body.app){height:100%;overflow:clip;overscroll-behavior:none}
+body.app{position:fixed;inset:0;overflow:clip;overscroll-behavior:none}
+body.app main{width:100%;max-width:none}
+body.app #screen{aspect-ratio:auto;height:100svh;border-radius:0}
+#screen.playing{background:none;padding:2cqw 2.4cqw 2.2cqw;gap:1.6cqw;isolation:isolate}
+.backdrop{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.backdrop .scene{position:absolute;inset:0;width:100%;height:100%}
+.backdrop::after{content:"";position:absolute;inset:0;background:linear-gradient(#ffffff00 0 50%,#ffffff55)}
+#screen .playbar{height:7cqw;gap:1.6cqw;justify-content:flex-start}
+#screen .playbar>button{flex:none;width:6.6cqw;height:6.6cqw;border:0;border-radius:50%;box-shadow:0 .5cqw #2d5a8f33}
+#screen .playbar>button:first-child:not(:active){background:#ffe27a}
+#screen .playbar>button:first-child{color:#8a4b00}
+#screen .playbar>.moon:not(:active){background:#3b3f8f}
+#screen .playbar>.moon{color:#ffe27a;margin-left:auto}
+#screen .playbar svg{width:3.6cqw;height:3.6cqw}
+.playbar #title{position:relative;flex:0 1 auto;max-width:58%;background:#fff;border-radius:3cqw;padding:1cqw 2.4cqw;font-size:3.3cqw;line-height:1.12;box-shadow:0 .5cqw #2d5a8f30;display:flex;align-items:center;justify-content:center;gap:.8cqw;flex-wrap:wrap}
+.playbar #title svg{width:4.4cqw;height:4.4cqw}
+.playbar #title .retry{flex-basis:100%;font-size:2cqw;color:#c0453c}
+.playbar .path{display:flex;gap:.6cqw;background:#ffffffd9;padding:.8cqw 1.6cqw;border-radius:5cqw;box-shadow:0 .4cqw #2d5a8f22;font-size:0;margin-left:auto}
+.playbar .path i{width:3.4cqw;height:3.4cqw;display:grid}
+.playbar .path svg{width:100%;height:100%;color:#b9c7d6;stroke-width:6}
+.playbar .path svg *{fill:#dbe4ee;stroke:#b9c7d6}
+.playbar .path .got svg{color:#e09a12}.playbar .path .got svg *{fill:#ffc83a;stroke:#e09a12}
+.playbar .path .now svg{color:#ffc83a}.playbar .path .now svg *{fill:#fff3c4;stroke:#ffc83a}
+.playbar .path:has(i:nth-child(7)) i{width:2.5cqw;height:2.5cqw}
+@media(prefers-reduced-motion:no-preference){.playbar .path .now{animation:starPulse 1.4s ease-in-out infinite}}
+@keyframes starPulse{50%{scale:1.18}}
+.playing .task{background:#ffffffe0;border:.5cqw solid #fff;border-radius:3.4cqw;box-shadow:0 .8cqw #8fc3e655;align-self:stretch;margin:.4cqw 0 1cqw;padding:1.2cqw}
+.playing .row>.companion{flex:none;filter:drop-shadow(0 .6cqw .3cqw #2a6b3a33)}
+.playing :is(.answers,.grid,.lineup)>button{--top:#ffe878;--base:#ffbc37;--rim:#df852c}
+.playing :is(.answers,.grid,.lineup)>button:nth-child(4n+2){--top:#9affdc;--base:#42ddba;--rim:#179e95}
+.playing :is(.answers,.grid,.lineup)>button:nth-child(4n+3){--top:#ffbcc0;--base:#ff8494;--rim:#cf5676}
+.playing :is(.answers,.grid,.lineup)>button:nth-child(4n+4){--top:#dfc4ff;--base:#b398ff;--rim:#8260cc}
+#screen.playing .answers>button:not(.chosen,[aria-pressed=true]){background:linear-gradient(var(--top),var(--base));color:#192f54}
+#screen.playing :is(.answers,.lineup)>button{border:.5cqw solid #fff;border-radius:3cqw;box-shadow:0 .8cqw var(--rim),0 1.3cqw .9cqw #25452c40,inset 0 .45cqw #ffffff50}
+#screen.playing .answers{height:14cqw;gap:2cqw;margin-bottom:.8cqw}
+#screen.playing .grid{gap:1.8cqw;padding-bottom:.8cqw}
+#screen.playing .grid>button{border:.5cqw solid #fff;border-radius:2.8cqw;box-shadow:0 .7cqw var(--rim),0 1.2cqw .8cqw #3a2a6a2e}
+#screen.playing .grid>button:not(.chosen,.back,:active){background:#fff}
+#screen.playing .grid>button.back:not(.chosen){background:radial-gradient(circle at 28% 24%,#ffffff55 0 11%,#0000 12%),repeating-linear-gradient(45deg,#ffffff24 0 1.2cqw,#0000 1.2cqw 2.4cqw),linear-gradient(var(--top),var(--base));color:#fff}
+#screen.playing .grid>button.back svg *{fill:#fff;stroke:#ffffffaa}
+#screen.playing .grid.dense>button.back svg{width:5cqw;height:5cqw}
+#screen.playing :is(.answers,.grid)>button.chosen{background:#e6ffef;color:#145c3b;border-color:#fff;box-shadow:0 0 0 1cqw #5fe08a,0 .7cqw .6cqw #1d6b3a40}
+@media(prefers-reduced-motion:no-preference){
+ #screen.playing .grid>button{transition:scale 90ms,rotate .25s}
+ #screen.playing .grid>button.flip{animation:cardFlip .35s ease-out}
+ #screen.playing .answers>button.right,#screen.playing .grid>button.chosen{animation:cheer .5s ease-out}
+}
+@keyframes cardFlip{0%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+@keyframes cheer{40%{scale:1.08}}
+#screen.playing button:disabled{filter:grayscale(.6)}
+/* beloning */
+.party{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6cqw}
+.party h2{margin:0;font-size:6.4cqw;color:#ff6946;paint-order:stroke fill;-webkit-text-stroke:1.1cqw #fff;filter:drop-shadow(0 .5cqw #c2582f55);letter-spacing:-.3cqw;rotate:-3deg;line-height:1.05}
+.party>.companion{position:absolute;left:0;bottom:0}
+.bigstars{display:flex;gap:1.6cqw;align-items:flex-end}
+.bigstars i{width:8cqw;height:8cqw;display:grid}
+.bigstars:has(i:nth-child(6)) i{width:5.6cqw;height:5.6cqw}
+.bigstars svg{width:100%;height:100%;color:#fff;stroke-width:5;filter:drop-shadow(0 .5cqw #d9860f88)}
+.bigstars svg *{fill:#ffc83a;stroke:#fff}
+.bigstars i.off svg *{fill:#ffffff99;stroke:#fff}.bigstars i.off svg{filter:none;color:#ffffffcc}
+@media(prefers-reduced-motion:no-preference){.bigstars i.new{animation:starPop .6s both}}
+@keyframes starPop{0%{scale:0;rotate:-40deg}70%{scale:1.25}100%{scale:1}}
+#screen .party .answers{flex:none;height:9.5cqw;width:min(50cqw,100%)}
+#screen.playing .party .answers>button{font-size:3.4cqw;gap:1.2cqw}
+.playing:has(.party) #title{visibility:hidden}
+.party>.companion svg{width:20cqw;height:20cqw}
+.party .answers svg{width:3.6cqw;height:3.6cqw}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.confetti i{position:absolute;top:-4cqw;width:1.2cqw;height:2cqw;border-radius:.3cqw}
+@media(prefers-reduced-motion:no-preference){.confetti i{animation:fall 3.2s linear infinite}}
+@keyframes fall{0%{translate:0 0;rotate:0}100%{translate:3cqw 75cqw;rotate:540deg}}
+.playing .row>button.step:nth-child(4n+1){--top:#ffe878;--base:#ffbc37;--rim:#df852c}
+.playing .row>button.step:nth-child(4n+2){--top:#9affdc;--base:#42ddba;--rim:#179e95}
+.playing .row>button.step:nth-child(4n+3){--top:#ffbcc0;--base:#ff8494;--rim:#cf5676}
+.playing .row>button.step:nth-child(4n+4){--top:#dfc4ff;--base:#b398ff;--rim:#8260cc}
+#screen.playing .row>button.step{background:linear-gradient(var(--top),var(--base));color:#192f54}
+#screen.playing .row>button.step:disabled{opacity:.35}
+#screen.playing .row>button.step{border:.5cqw solid #fff;border-radius:3cqw;box-shadow:0 .8cqw var(--rim),0 1.3cqw .9cqw #25452c40,inset 0 .45cqw #ffffff50;margin-bottom:1cqw}
+#screen.playing>button:is(#ready,#again){--top:#9affdc;--base:#42ddba;--rim:#179e95;flex:none;align-self:center;min-width:40cqw;min-height:8cqw;font-size:3.4cqw!important;border:.5cqw solid #fff;border-radius:4cqw;box-shadow:0 .8cqw var(--rim),0 1.3cqw .9cqw #25452c40;margin-bottom:1cqw}
+#screen.playing>button:is(#ready,#again):not(:active){background:linear-gradient(var(--top),var(--base))}
+.playing .lineup .slot{background:#ffffffcc;border-radius:1.6cqw}
+.playing .scene .sun{display:none}
+#screen .playbar>.sunny{flex:none;width:8.4cqw;height:8.4cqw;margin:-1cqw 0;animation:sunSpin 30s linear infinite}
+@keyframes sunSpin{to{rotate:1turn}}
+@media(prefers-reduced-motion:reduce){#screen .playbar>.sunny{animation:none}}
+#screen .playbar>.path{margin-left:auto}
+#screen .playbar>.moon{margin-left:0}
+.playing .scene .balloon{display:none}
+.playbar #title.long{font-size:2.6cqw}
+#lock:not([hidden]){background:radial-gradient(circle at 82% 20%,#fff6c4 0 4.2cqw,#fff6c400 4.3cqw),radial-gradient(circle at 79.6% 17.6%,#2d3a86 0 4cqw,#0000 4.1cqw),radial-gradient(1.6cqw 1.6cqw at 14% 22%,#fff8 0 20%,#0000 25%),radial-gradient(1.4cqw 1.4cqw at 30% 12%,#fff8 0 20%,#0000 25%),radial-gradient(1.4cqw 1.4cqw at 64% 30%,#fff8 0 20%,#0000 25%),radial-gradient(1.6cqw 1.6cqw at 90% 46%,#fff8 0 20%,#0000 25%),radial-gradient(120% 50% at 50% 100%,#3c5aa8 0 60%,#0000 61%),linear-gradient(#18235a,#2d3a86 70%);color:#fff}
+body.app #lock:not([hidden]){inset:0;aspect-ratio:auto;border-radius:0}
+#sleepText{font-weight:800;font-size:4.4cqw;text-shadow:0 .3cqw #0004}
+#sleepFriend svg{width:24cqw;height:24cqw}
+#lock #wake{background:#ffe27a;color:#5b3a00;border:0;border-radius:4cqw;box-shadow:0 .7cqw #c9932b;font-weight:800}
+#screen.playing .answers.big{height:21cqw}
+.playing .row.solo{flex:1}
+.playing .row.solo>.companion svg{width:19cqw;height:19cqw}
+#screen.playing .answers .mazeNo{font-size:7cqw;line-height:1}
+#screen.playing .answers :is(.baby,.mirror) svg{width:10cqw;height:10cqw}
+#screen.playing .answers button>svg.dots{width:17cqw;height:9cqw}
+.task .dots{width:22cqw;height:12cqw}
+.playing .task .series svg{width:7.6cqw;height:7.6cqw}
+.playing .task .series{font-size:7cqw;gap:.6cqw}
+.playing .task .namePuzzle{font-size:12cqw;letter-spacing:.08em}
+.playing .task:has(.sizeExample),.playing .task .sizeExample{line-height:0}
+.playing .row>.wordPicture svg{width:15cqw;height:15cqw}
+.playing .row.gridrow{align-items:stretch;gap:1.6cqw}
+.playing .row.gridrow>.companion{align-self:flex-end}
+.playing .row.gridrow>.companion svg{width:13cqw;height:13cqw}
+.playing .row:has(>.lineup){gap:2cqw;padding:0 2cqw}
+.playing .row:has(>.lineup)>.companion svg{width:15cqw;height:15cqw}
+.playing .row>.lineup{flex:0 1 auto;min-width:0;gap:1.4cqw}
+.playing .row>.lineup{--cell:min(13cqw,calc((74cqw - 1.4cqw*(var(--n,6) - 1))/var(--n,6)))}
+.playing .row>.lineup>:is(svg,.slot){width:var(--cell);height:var(--cell);flex:none;overflow:hidden}
+.playing .row>.lineup>.slot svg{max-width:80%;max-height:80%}
+/* startscherm */
+#screen .switcher{position:absolute;left:2cqw;top:2cqw;width:7.4cqw;height:7.4cqw;border:0;border-radius:50%;padding:0;overflow:visible;box-shadow:0 .5cqw #35548033}
+#screen .switcher:not(:active){background:#fff}
+.switcher .buddy,.switcher .buddy svg{width:6.2cqw!important;height:6.2cqw!important}
+.switcher i{position:absolute;right:-.6cqw;bottom:-.4cqw;width:3cqw;height:3cqw;border-radius:50%;background:#205cae;color:#fff;font-style:normal;font-size:1.8cqw;display:grid;place-items:center;box-shadow:0 .2cqw #0003}
+#screen #friend{top:auto;bottom:3.2cqw;left:1.5%;width:21cqw;height:21cqw;border-radius:0;background:none!important;box-shadow:none;overflow:visible;transform:none}
+#screen #friend:active,#screen #friend:hover{background:none!important}
+#friend .companion{transform:scale(.82);transform-origin:bottom}
+.world .hill{position:absolute;left:1.5%;bottom:2.6cqw;width:21cqw;height:4.6cqw;border-radius:50%;background:#46b86c;box-shadow:inset 0 .8cqw #6fd487}
+.world .say{position:absolute;left:3%;top:auto;bottom:24cqw;background:#fff;border-radius:3cqw;padding:1.2cqw 2cqw;font-size:2.3cqw;line-height:1.15;box-shadow:0 .5cqw #2d5a8f30;text-align:left}
+.world .say::after{content:"";position:absolute;bottom:-1cqw;left:calc(50% - 1.2cqw);width:2.4cqw;height:2.4cqw;background:#fff;rotate:45deg;border-radius:.4cqw}
+.world h1{left:36%}
+.shelf{left:22%;width:76%;gap:1.8cqw}
+#screen .shelf .tile{flex:0 0 17.5cqw;height:20.5cqw}
+.shelf .tile svg{height:11cqw;width:14cqw}
+.pager{left:24%;width:59.5%}
+/* batterij: rechtsonder, en in de leerspelletjes in de balk bovenaan */
+#battery{top:auto;right:2cqw;bottom:2.4cqw;height:5cqw;padding:0 2cqw 0 1.5cqw;border-radius:3cqw;background:#ffffffe8;color:#23518a;font-size:2.2cqw;font-weight:900;box-shadow:0 .4cqw #35548033;pointer-events:none}
+#battery b{background:#35b67a;border-radius:.15cqw}
+.tired #battery{color:#b3261e}.tired #battery b{background:#d93a30}
+main:has(.playbar) #battery{top:3cqw;bottom:auto;right:2.4cqw;font-size:1.9cqw;gap:.5cqw;padding:0 1.6cqw 0 1.1cqw}
+#screen .playbar{padding-right:14.6cqw}
+main:has(.console) #battery{right:4cqw;bottom:3.6cqw}
+main:has(#lock:not([hidden])) #battery{top:auto;bottom:2.4cqw;right:2cqw}
+main:has(.profiles,.picker,.keypad) #battery{display:none}
+#batteryWarning:not(:empty){top:10.6cqw;left:2.4cqw;max-width:25cqw;padding:.8cqw 1.6cqw;border-radius:2cqw;background:#fff;color:#20355a;font-size:2cqw;line-height:1.2;text-align:left;box-shadow:0 .4cqw #35548033}
+#batteryWarning.urgent:not(:empty){background:#b3261e;color:#fff}
+main:has(.console,.levels) #batteryWarning{top:auto;bottom:3.4cqw;left:4cqw;max-width:30cqw}
+/* veel pagina's: een balkje van vaste breedte, zodat de knoppen ernaast nooit verschuiven */
+.pager .paginas{position:relative;flex:none;width:9cqw;height:1.5cqw;border-radius:1cqw;background:#fff;box-shadow:0 .2cqw #36814f55;overflow:hidden}
+.pager .paginas b{position:absolute;top:0;bottom:0;min-width:1.5cqw;border-radius:1cqw;background:#224a88}
+/* bewegende achtergrond; dag, avond en nacht volgen de resterende speeltijd (zie daylight) */
+main{--avond:0;--nacht:0;--zon:0;--maan:0}
+.scene .avond{opacity:var(--avond)}.scene .nacht{opacity:var(--nacht)}
+.scene .donker{opacity:calc(var(--avond)*.16 + var(--nacht)*.44)}
+.scene .wolken{opacity:calc(1 - var(--nacht)*.72)}.scene .vogels{opacity:calc(1 - var(--avond))}
+.scene .zonval{transform:translateY(calc(var(--zon)*290px))}
+.scene .maan{transform:translateY(calc((1 - var(--maan))*290px));opacity:var(--maan)}
+.playing .scene .maan,main:has(.console) .scene .maan{display:none}
+.scene .vogels{transform:translateX(-90px)}
+@media(prefers-reduced-motion:no-preference){
+.scene :is(.avond,.nacht,.donker,.wolken,.zonval,.maan){transition:opacity 4s,transform 4s}
+.scene :is(.wolk,.vogels){animation:drijf linear infinite}
+.scene .vogels{animation-name:vlieg}
+.scene .zweef{animation:zweef ease-in-out infinite}
+.scene .twinkel{animation:twinkel ease-in-out infinite}
+.scene .vuurvlieg{animation:vuurvlieg ease-in-out infinite}
+main:has(.console) .scene *,main:has(#lock:not([hidden])) .scene *{animation-play-state:paused}
+@keyframes drijf{from{transform:translateX(-240px)}to{transform:translateX(1080px)}}
+@keyframes vlieg{0%{transform:translate(-90px,30px)}25%{transform:translate(480px,-20px)}50%,100%{transform:translate(1060px,20px)}}
+@keyframes zweef{0%,100%{transform:translate(0,0)}50%{transform:translate(-10px,-16px)}}
+@keyframes twinkel{50%{opacity:.35}}
+@keyframes vuurvlieg{0%,100%{opacity:0;transform:translate(0,0)}35%{opacity:1}60%{opacity:.25;transform:translate(26px,-22px)}80%{opacity:.9}}
+}
+/* zandloper: resterende speeltijd, boven of naast de batterij */
+#timer{position:absolute;z-index:1;right:2cqw;bottom:8.6cqw;height:6cqw;padding:0 2cqw 0 1.3cqw;display:flex;align-items:center;gap:.7cqw;border-radius:3cqw;background:#ffffffe8;color:#23518a;font-size:2.4cqw;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 .4cqw #35548033;pointer-events:none}
+#timer[hidden]{display:none}
+#timer svg{width:3.6cqw;height:4.8cqw}
+#timer .glas{fill:#e3f3ff}#timer .zand{fill:#ffb52e;stroke:#ffb52e}
+#timer .rand{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#timer .straal{stroke-width:1.2;stroke-dasharray:2 1.5}
+#timer.bijna{background:#ffe9c2;color:#8a4b00}
+#timer.op{background:#b3261e;color:#fff}
+main:has(.levels) #timer{top:2.4cqw;bottom:auto}
+main:has(.playbar) #timer{top:3cqw;bottom:auto;right:15.8cqw;height:5cqw;font-size:1.9cqw;gap:.4cqw;padding:0 1.4cqw 0 .9cqw}
+main:has(.playbar) #timer svg{width:3cqw;height:4cqw}
+main:has(#timer:not([hidden])) #screen .playbar{padding-right:27.4cqw}
+main:has(#timer:not([hidden])) #screen .playbar>.sunny{display:none}
+main:has(.console) #timer{top:auto;bottom:3.6cqw;right:19.6cqw;height:5cqw}
+main:has(#lock:not([hidden]),.profiles,.picker,.keypad) #timer{display:none}
+@media(prefers-reduced-motion:no-preference){#timer .straal{animation:zand .7s linear infinite}@keyframes zand{to{stroke-dashoffset:-3.5}}}
+/* tik op de batterij: schuif voor de helderheid */
+#battery.knop{pointer-events:auto;cursor:pointer}
+#battery.knop::before{content:"";position:absolute;inset:-1.2cqw}
+#battery.knop:focus-visible{outline:.4cqw dashed;outline-offset:.25cqw}
+#battery[aria-expanded=true]{background:#ffe27a}
+main:has(#lock:not([hidden])) #battery{pointer-events:none}
+#light{position:absolute;z-index:3;right:2cqw;bottom:8.6cqw;height:9.6cqw;padding:0 1.6cqw 0 2cqw;display:flex;align-items:center;gap:1.4cqw;border-radius:3cqw;background:#fff;color:#23518a;box-shadow:0 .6cqw 2.4cqw #1b375966}
+#light[hidden],main:has(#lock:not([hidden])) #light{display:none}
+#light svg{flex:none;width:4.4cqw;height:4.4cqw;fill:#ffc83a;stroke:#e09a12;stroke-width:2.2;stroke-linecap:round}
+#light input{appearance:none;-webkit-appearance:none;width:30cqw;height:7cqw;margin:0;padding:0;border:0;background:transparent;touch-action:none;cursor:pointer}
+#light input::-webkit-slider-runnable-track{height:2cqw;border-radius:1cqw;background:linear-gradient(90deg,#8fa6c4,#ffe27a)}
+#light input::-webkit-slider-thumb{-webkit-appearance:none;width:5cqw;height:5cqw;margin-top:-1.5cqw;border:.6cqw solid #fff;border-radius:50%;background:#ffb52e;box-shadow:0 .3cqw .9cqw #1b375966}
+#light output{width:7cqw;text-align:center;font-size:2.2cqw;font-weight:900;font-variant-numeric:tabular-nums}
+#light button{width:auto;height:6cqw;min-height:0;padding:0 1.8cqw;border:0;border-radius:3cqw;background:#e6f4ff;color:#23518a;font-size:2.2cqw;font-weight:900}
+#light button[aria-pressed=true]{background:#23518a;color:#fff}
+main:has(.playbar) #light{top:9.4cqw;bottom:auto}
+main:has(.console) #light{top:auto;bottom:10cqw;right:4cqw}
+main:has(.profiles,.picker,.keypad) #light{display:none}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+input{user-select:text;-webkit-user-select:text}
+</style>
+<main><section id="screen" aria-live="polite"></section>
+<footer><button onclick="home()">⌂ Start</button></footer><small id="storageWarning" hidden>Opslaan lukt niet. Voortgang blijft alleen hier bewaard tot je de pagina sluit.</small><section id="lock" hidden aria-label="Scherm vergrendeld"><span id="sleepFriend"></span><span id="sleepText"></span><button id="wake">☀ Houd vast om wakker te worden</button></section><div id="batteryWarning" role="status" aria-atomic="true"></div><div id="timer" role="img" hidden><svg viewBox="0 0 24 32" aria-hidden="true"><clipPath id="glass"><path d="M5 4h14v3c0 5-6 6-6 9s6 4 6 9v3H5v-3c0-5 6-6 6-9S5 12 5 7z"/></clipPath><path class="glas" d="M5 4h14v3c0 5-6 6-6 9s6 4 6 9v3H5v-3c0-5 6-6 6-9S5 12 5 7z"/><g clip-path="url(#glass)" class="zand"><rect class="boven" x="4" width="16"/><rect class="onder" x="4" width="16"/><path class="straal" d="M12 14v14"/></g><path class="rand" d="M5 4v3c0 5 6 6 6 9s-6 4-6 9v3M19 4v3c0 5-6 6-6 9s6 4 6 9v3M3 3.5h18M3 28.5h18"/></svg><span></span></div><div id="light" role="group" aria-label="Helderheid" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><input type="range" min="10" max="100" step="5" aria-label="Helderheid van het scherm"><output></output><button type="button">Auto</button></div><div id="battery" role="img" aria-label="Batterijniveau onbekend" title="Geen batterijgegevens beschikbaar"><span>—%</span><i><b></b></i></div></main>
+<script>
+// Android geeft door hoeveel speeltijd er nog is; share is het deel dat overblijft (0 tot 1).
+// Boven 60% speeltijd is het dag; daarna zakt de zon, en rond 5% staat de maan hoog.
+function daylight(share){
+ const clamp=v=>Math.min(1,Math.max(0,v)),n=clamp((.6-share)/.55),style=document.querySelector('main').style
+ const set=(name,v)=>style.setProperty(name,v.toFixed(3))
+ set('--avond',clamp(n/.45));set('--nacht',clamp((n-.4)/.6));set('--zon',clamp(n/.55));set('--maan',clamp((n-.5)/.4))
+}
+function showTime(minutes,share){
+ daylight(share)
+ const timer=document.querySelector('#timer'),h=24*Math.sqrt(Math.min(1,Math.max(0,share)))/2
+ timer.hidden=false
+ timer.querySelector('span').textContent=minutes+' min'
+ timer.setAttribute('aria-label','Nog '+minutes+(minutes===1?' minuut':' minuten')+' speeltijd')
+ timer.classList.toggle('bijna',minutes<=5&&minutes>2)
+ timer.classList.toggle('op',minutes<=2)
+ const set=(name,y,height)=>{const r=timer.querySelector(name);r.setAttribute('y',y);r.setAttribute('height',height)}
+ set('.boven',16-h,h);set('.onder',16+h,12-h)
+}
+// Helderheid: -1 volgt de tablet, anders 10 tot 100. Enkel Android kan ze aanpassen, dus zonder app blijft de batterij gewoon een meter.
+let closeLight=()=>{}
+function enableLight(value,send){
+ const box=document.querySelector('#light'),battery=document.querySelector('#battery')
+ const slider=box.querySelector('input'),auto=box.querySelector('button')
+ let timer=null,sent=value,idle
+ const show=()=>{
+  if(value>=0)slider.value=value
+  else slider.value=50
+  box.querySelector('output').textContent=value<0?'Auto':value+'%'
+  auto.setAttribute('aria-pressed',value<0)
+ }
+ const flush=()=>{timer=null;if(sent!==value){sent=value;send(value)}}
+ const change=v=>{value=v;show();stay();if(timer===null)timer=setTimeout(flush,90)}
+ const stay=()=>{clearTimeout(idle);idle=setTimeout(closeLight,8000)}
+ closeLight=()=>{clearTimeout(idle);box.hidden=true;battery.setAttribute('aria-expanded',false)}
+ const toggle=()=>{
+  if(!box.hidden)return closeLight()
+  if(!lock.hidden)return
+  if(typeof arcadeEngine!=='undefined')arcadeEngine.pause()
+  if(typeof sfx==='function')sfx('tik')
+  box.hidden=false;battery.setAttribute('aria-expanded',true);show();stay()
+ }
+ battery.classList.add('knop');battery.tabIndex=0
+ battery.setAttribute('role','button');battery.setAttribute('aria-expanded',false);battery.setAttribute('aria-controls','light')
+ battery.onclick=toggle
+ battery.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}}
+ slider.oninput=()=>change(Number(slider.value))
+ auto.onclick=()=>change(-1)
+ document.addEventListener('pointerdown',e=>{if(!box.hidden&&!box.contains(e.target)&&!battery.contains(e.target))closeLight()},true)
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLight()})
+}
+let batteryStage=0,announcedStage=0
+function batteryChime(){
+ if(!batteryStage||announcedStage>=batteryStage||!sound||audio?.state!=='running')return
+ announcedStage=batteryStage
+ playSample('drop',batteryStage===2 ? .35 : .23)
+}
+let celebrationTimer
+function batteryPose(pose){
+ return batteryStage?'sleep':celebrationTimer?'jump':pose
+}
+function refreshCompanions(){
+ for(const mascot of screenBox.querySelectorAll('.companion')){
+ mascot.innerHTML=buddy(batteryPose(mascot.dataset.pose))
+ }
+ if(!lock.hidden){
+ document.querySelector('#sleepFriend').innerHTML=buddy(batteryPose('sleep'),Number(lock.dataset.character))
+ }
+}
+function companion(pose){
+ return '<span class="companion" data-pose="'+pose+'">'+buddy(batteryPose(pose))+'</span>'
+}
+async function watchBattery(){
+ if(!navigator.getBattery)return
+ let battery
+ try{battery=await navigator.getBattery()}catch{return}
+ const indicator=document.querySelector('#battery')
+ const warning=document.querySelector('#batteryWarning')
+ let chargingSeen=false
+ function update(){
+ const level=battery.level
+ const known=Number.isFinite(level)&&level>=0&&level<=1
+ const value=known?(level===1?100:Math.min(99,Math.round(level*100))):0
+ const charging=known&&battery.charging&&level<1
+ const completed=chargingSeen&&level===1
+ chargingSeen=charging
+ const stopCelebrating=celebrationTimer&&level!==1
+ if(stopCelebrating){clearTimeout(celebrationTimer);celebrationTimer=null}
+ if(completed){
+ if(sound&&lock.hidden&&audio?.state==='running')playSample('drop',.24)
+ celebrationTimer=setTimeout(()=>{
+ celebrationTimer=null
+ warning.textContent=''
+ refreshCompanions()
+ },4500)
+ }
+ const label=known?'Batterij '+value+'%'+(charging?', wordt opgeladen':''):'Batterijniveau onbekend'
+ const low=known&&!charging&&value<=15
+ const urgent=low&&value<=5
+ const stage=urgent?2:low?1:0
+ if(stage!==batteryStage||completed||stopCelebrating){
+ batteryStage=stage
+ document.querySelector('main').classList.toggle('tired',low)
+ refreshCompanions()
+ }
+ if(known&&!low)announcedStage=0
+ if(!sound||!lock.hidden)announcedStage=Math.max(announcedStage,stage)
+ batteryChime()
+ const message=celebrationTimer?'Hoera! Ik ben weer helemaal opgeladen!':urgent?'Zzz… Mijn batterij is bijna leeg. Laad me nu op!':low?'Ik ben moe. Wil je me opladen?':''
+ warning.classList.toggle('urgent',urgent)
+ if(warning.textContent!==message)warning.textContent=message
+ indicator.title=label
+ indicator.setAttribute('aria-label',label)
+ indicator.querySelector('span').textContent=known?(charging?'ϟ ':'')+value+'%':'—%'
+ indicator.querySelector('b').style.width=value+'%'
+ }
+ battery.addEventListener('levelchange',update)
+ battery.addEventListener('chargingchange',update)
+ update()
+}
+const screenBox=document.querySelector('#screen')
+const paths={
+huis:'<path d="M9 49 50 10 91 49M20 40V89H40V60H60V89H80V40"/>',
+ster:'<path d="M50 7 64 34 94 39 72 61 77 92 50 77 23 92 28 61 6 39 36 34Z"/>',
+hart:'<path fill="currentColor" d="M50 87Q-8 46 15 22Q32 5 50 27Q68 5 85 22Q108 46 50 87Z"/>',
+appel:'<path d="M50 33C5 6 0 83 33 91Q50 86 67 91C100 83 95 6 50 33ZM50 33Q50 20 40 11"/><path fill="currentColor" d="M53 22Q56 5 78 7Q75 20 53 22Z"/>',
+cirkel:'<circle cx="50" cy="50" r="39"/>',vierkant:'<rect x="13" y="13" width="74" height="74" rx="8"/>',
+driehoek:'<path d="M50 9 94 87H6Z"/>',ruit:'<path d="M50 6 90 50 50 94 10 50Z"/>',
+maan:'<path d="M64 9A42 42 0 1 0 91 68A40 40 0 0 1 64 9Z"/>',
+zon:'<circle cx="50" cy="50" r="24"/><path d="M50 5v8M50 87v8M5 50h8M87 50h8M18 18l6 6M76 76l6 6M18 82l6-6M76 24l6-6"/>',
+pijl:'<path d="M10 50H90M56 16 90 50 56 84"/>',
+zoek:'<circle cx="60" cy="39" r="32"/><path stroke-width="14" d="M36 64 10 90"/>'
+}
+function svg(content,w=100){return '<svg aria-hidden="true" viewBox="0 0 '+w+' 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">'+content+'</svg>'}
+const paint={
+ huis:'#ff9973',ster:'#ffcf39',hart:'#ff5984',appel:'#ff635d',cirkel:'#63dccc',vierkant:'#74aaff',driehoek:'#ffbe48',ruit:'#cc96ff',
+ maan:'#ffdd65',zon:'#ffcb35',zoek:'#82dfff',vis:'#4dd4df',bal:'#f786aa',kat:'#ffb651',boot:'#ff916a',boom:'#61cf8b',bloem:'#ff83b6',
+ haas:'#f5b2de',beer:'#dd9558',kip:'#ffda66',koe:'#ffebcd',hond:'#ffcf89',muis:'#bba8fa',wortel:'#ff923e',kaas:'#ffd448',
+ gras:'#75cf65',bot:'#f4dbc0',nest:'#d99b59',hok:'#f2936f',vijver:'#67d5f7',regen:'#89caff',paraplu:'#ff7392',slot:'#a590ff',
+ sleutel:'#ffca41',zaad:'#be8350',spruit:'#78db76',ei:'#ffe4b2',kuiken:'#ffdf4f',peer:'#a7d955',pan:'#76bcff',kam:'#b397ff',
+ bel:'#ffcd44',hoed:'#ad8cee',sok:'#ff8fab',zak:'#55d6bd',klein:'#f78095',halfvol:'#f78095',vol:'#f78095',heel:'#ff635d',hap:'#ff635d',klokhuis:'#ffe2ae'
+}
+function iconShape(name){
+ const fill=paint[name]||'none'
+ return '<g class="picture-'+name+'" fill="'+fill+'" stroke="'+(name==='tak'?'#995133':name==='pijl'?'#2762bc':'#293963')+'" stroke-width="5.5">'+paths[name]+'</g>'
+}
+function icon(name){return svg(iconShape(name))}
+const games=['Tellen','Vormen','Zoeken','Memory']
+const drawings=[
+svg('<g fill="currentColor" stroke-width="2" font-size="82" font-weight="900"><text transform="translate(15 87) rotate(-12)">1</text><text x="66" y="70">2</text><text transform="translate(119 79) rotate(12)">3</text></g>',180),
+svg(['driehoek','cirkel','vierkant'].map((n,i)=>'<g transform="translate('+i*78+' '+(i===1?0:20)+') scale(.76)" stroke-width="10">'+paths[n]+'</g>').join(''),232),
+svg(paths.zoek+'<g transform="translate(41 20) scale(.38)" stroke-width="13">'+paths.ster+'</g>'),
+svg([-14,14].map((a,i)=>'<g transform="translate('+(i?83:37)+' 50) rotate('+a+')"><rect x="-28" y="-38" width="56" height="76" rx="7" fill="#fafaf7"/><g transform="translate(-20 -20) scale(.4)">'+paths.hart+'</g></g>').join(''),120)]
+let game,round,answer,deck,first,matched,level=1,auto=false,timer
+function show(html){
+ clearTimeout(timer)
+ const playing=html.startsWith('<header class="playbar"')
+ screenBox.classList.toggle('playing',playing)
+ if(playing)html='<div class="backdrop">'+landscape(game%3)+'</div>'+html
+ screenBox.innerHTML=html
+ resetParentTimer()
+}
+const pick=list=>list[Math.floor(Math.random()*list.length)]
+function shuffle(list){
+ for(let i=list.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+ return list
+}
+const names=['Wolkje','Konijntje','Poesje','Beertje','Leeuwtje','Hondje','Uiltje','Biggetje','Bijtje']
+const groups=['Ontdekken','Taal','Denken','Puzzels']
+games.push('Woorden','Rijmen','Letters','Vul aan','Sommetjes','Patronen','Grootte','Wat is anders?')
+const lettering=t=>svg('<text x="90" y="74" text-anchor="middle" fill="currentColor" stroke="none" font-size="68">'+t+'</text>',180)
+drawings.push(icon('huis'),lettering('kat'),lettering('Aa'),lettering('m_n'),lettering('1+2'),svg(['cirkel','ruit','cirkel'].map((n,i)=>'<g transform="translate('+i*75+' 15) scale(.7)">'+paths[n]+'</g>').join(''),220),svg(paths.cirkel+'<circle cx="130" cy="69" r="20"/>',160),svg(paths.vierkant+'<circle cx="135" cy="50" r="32"/>',180))
+games.push('Richting','Getallenrij','Wat is weg?','Op volgorde')
+drawings.push(icon('pijl'),lettering('1 ? 3'),lettering('◯ ?'),lettering('1→3'))
+Object.assign(paths,{
+ vis:'<path d="M8 50Q35 8 70 46L92 28V72L70 54Q35 92 8 50Z"/><circle cx="30" cy="47" r="3"/>',
+ bal:'<circle cx="50" cy="50" r="42"/><path d="M18 23Q60 45 39 90M18 23Q67 17 91 55M18 23Q10 55 18 76"/>',
+ kat:'<path d="M13 46V10L36 27Q50 23 64 27L87 10V46Q99 89 50 89T13 46Z"/><path d="M32 48v4M68 48v4M47 61h6M9 61l18 3M91 61l-18 3M9 77l18-5M91 77l-18-5"/>',
+ boot:'<path d="M7 64H93L76 87H25ZM48 9V63M48 9L12 52H48M58 25L83 52H58Z"/>',
+ boom:'<path d="M42 92V65C1 75 4 32 24 31C27 0 73 0 76 31C96 32 99 75 58 65V92Z"/>',
+ bloem:'<path d="M50 92V65L72 78M50 65L29 78M34 22C32 0 68 0 66 22C94 18 94 52 69 48C72 73 28 73 31 48C6 52 6 18 34 22Z"/><circle cx="50" cy="35" r="7"/>'
+})
+Object.assign(paths,{
+ haas:'<path d="M27 42C-12-9 36-8 43 32H57C64-8 112-9 73 42C114 110-14 110 27 42Z"/><path d="M34 55v3M66 55v3M46 69h8"/>',
+ beer:'<circle cx="23" cy="24" r="15"/><circle cx="77" cy="24" r="15"/><circle cx="50" cy="54" r="38" fill="white"/><path d="M32 46v4M68 46v4M44 62h12L50 69Z"/>',
+ kip:'<path d="M15 42Q28 13 54 28L91 42 68 51Q85 95 36 90Q6 84 15 42ZM35 24Q22 2 44 14Q65-3 57 25M43 40v2M24 64q14 15 24-2"/>',
+ koe:'<path d="M24 35Q2 35 6 13L28 21Q50 7 72 21L94 13Q98 35 76 35L81 69H19ZM34 38v4M66 38v4"/><rect x="14" y="55" width="72" height="35" rx="17" fill="white"/><path d="M36 70v4M64 70v4"/>',
+ hond:'<path d="M22 30Q50 5 78 30L80 70Q50 105 20 70ZM33 45v3M67 45v3M43 60h14L50 68Z"/><path fill="black" d="M26 26Q3 13 6 63L20 58ZM74 26Q97 13 94 63L80 58Z"/>',
+ muis:'<circle cx="24" cy="26" r="19"/><circle cx="76" cy="26" r="19"/><path fill="white" d="M16 48Q50 4 84 48L50 91Z"/><path d="M38 49v2M62 49v2M44 81h12"/>',
+ wortel:'<path d="M12 89 32 35Q55 24 65 57ZM54 32 58 9M65 39 85 15M69 51 92 44M29 51l10 5"/>',
+ kaas:'<path d="M9 49 59 12 91 45V85H9ZM9 49H90M31 65h2M69 70h2M54 33h2"/>',
+ gras:'<path d="M19 84 7 37 34 58 47 10 60 59 92 28 76 84Z"/>',
+ bot:'<path d="M13 64Q1 39 25 48L49 25Q42 2 65 13Q90 2 81 30Q100 49 74 47L48 73Q55 98 32 88Q7 98 16 77Z"/>',
+ nest:'<path d="M8 51Q50 70 92 51Q84 91 50 91T8 51ZM34 54C5 6 61 1 50 54C57 2 97 25 74 54M24 71l46 9"/>',
+ hok:'<path d="M6 45 50 8 94 45M15 40V90H36V68Q50 44 64 68V90H85V40"/>',
+ vijver:'<ellipse cx="50" cy="62" rx="44" ry="25"/><path d="M15 61q10-9 20 0t20 0t20 0M26 46V16M36 42V8"/>',
+ regen:'<path d="M18 53C-6 44 9 20 28 24Q50-6 67 25C91 16 103 48 78 53ZM28 68l-7 14M54 68l-7 14M79 68l-7 14"/>',
+ paraplu:'<path d="M7 49Q50-26 93 49ZM50 49V81Q61 99 72 80"/>',
+ slot:'<rect x="18" y="39" width="64" height="50" rx="8"/><path d="M31 39V24Q50-6 69 24V39M50 58V70"/>',
+ sleutel:'<circle cx="31" cy="31" r="22"/><path d="M47 47 88 88M77 77 89 65M64 64 76 52"/>',
+ zaad:'<ellipse cx="50" cy="65" rx="17" ry="11" transform="rotate(-35 50 65)"/>',
+ spruit:'<path d="M15 84H85M50 84V42Q10 51 13 16Q43 10 50 42Q66 9 90 23Q87 56 50 42"/>',
+ ei:'<path d="M50 8C14 8-7 91 50 91S86 8 50 8Z"/>',
+ kuiken:'<circle cx="50" cy="48" r="32"/><path d="M38 39v3M62 39v3M44 54H56L50 60ZM36 78V90M64 78V90"/>',
+ peer:'<path d="M37 33C40 18 60 18 63 33C65 50 86 53 82 75C76 97 24 97 18 75C14 53 35 50 37 33ZM50 23 57 7"/>',
+ pan:'<path d="M8 40H62V72Q35 93 8 72ZM62 46 94 33M15 26H56M33 25V17"/>',
+ kam:'<path d="M8 30H92V70H8ZM22 48V70M36 48V70M50 48V70M64 48V70M78 48V70"/>',
+ bel:'<path d="M14 71Q25 57 25 35Q50-4 75 35Q75 57 86 71ZM43 84Q50 94 57 84M50 15V8"/>',
+ hoed:'<path d="M9 75H91M20 70 31 19H68L80 70M25 55H75"/>',
+ tak:'<path d="M13 87 85 15M37 63 33 23M57 44 91 47"/>',
+ sok:'<path d="M45 10H80V70Q77 90 26 90Q1 72 45 55ZM46 30H79"/>',
+ zak:'<path d="M35 30 24 9H76L65 30Q115 93 50 90T35 30ZM32 30H68"/>'
+})
+// Small recognition drawings use bolder features than the large companion.
+Object.assign(paths,{
+ kat:'<path d="M12 46L10 12 36 27Q50 23 64 27L90 12 88 46C106 103-6 103 12 46Z"/><path d="M31 47v5M69 47v5M46 59h8M50 61q-6 12-13 5M50 61q6 12 13 5M5 59l16 3M95 59l-16 3M6 74l15-4M94 74l-15-4" stroke-width="5"/>',
+ vis:'<path d="M6 50Q28 9 66 40L91 24V76L66 60Q28 91 6 50ZM43 29Q58 50 43 71"/><circle cx="27" cy="47" r="4" fill="black"/><path d="M14 59q10 8 16-1M59 45v10" stroke-width="4"/>',
+ hond:'<path d="M21 33Q50 5 79 33L84 65C83 94 17 94 16 65Z"/><path fill="black" d="M33 22Q9 8 5 51Q6 72 22 53ZM67 22Q91 8 95 51Q94 72 78 53Z"/><path d="M35 44v4M65 44v4M44 57h12L50 62ZM50 62q-6 12-14 5M50 62q6 12 14 5" stroke-width="5"/>',
+ haas:'<path d="M25 43C-2-2 37-8 43 36H57C63-8 102-2 75 43C112 106-12 106 25 43Z"/><path d="M31 55v5M69 55v5M47 64h6M50 66q-5 10-12 5M50 66q5 10 12 5M24 17l7 16M76 17l-7 16" stroke-width="5"/>',
+ beer:'<circle cx="21" cy="24" r="15"/><circle cx="79" cy="24" r="15"/><path d="M50 17C4 17-9 94 50 91C109 94 96 17 50 17Z" fill="white"/><ellipse cx="50" cy="65" rx="18" ry="14" stroke-width="4"/><path d="M31 44v4M69 44v4M45 60h10L50 65Z" stroke-width="6"/>'
+})
+for(const [name,radius] of [['klein',13],['halfvol',23],['vol',34]]){
+ paths[name]='<circle cx="50" cy="'+(80-radius)+'" r="'+radius+'"/><path d="M47 80L53 80 50 86V94"/>'
+}
+paths.heel=paths.appel
+paths.hap='<path d="M50 33C5 6 0 83 33 91Q50 86 67 91Q85 85 86 72Q55 70 76 48Q62 44 79 30Q64 21 50 33ZM50 33Q50 20 40 11"/>'
+paths.klokhuis='<path d="M50 33Q33 20 19 34Q58 54 22 83Q33 95 50 88Q67 95 78 83Q42 54 81 34Q67 20 50 33ZM50 33Q50 20 40 11"/>'
+const animals=['kat','hond','haas','beer','koe','kip','muis','vis']
+drawings.push(...['beer','kat','bal','haas','sleutel','wortel','hok','zon','spruit','pijl','hart','appel','vis','kam','boot','bal'].map(icon))
+games.push('Wie ben ik?','Mijn schaduw','Groot en klein','Mama en baby','Wat hoort samen?','Diereneten','Waar woon ik?','Verschillen','Wat komt eerst?','Doolhof','Mijn naam','Meer of minder','Spiegelbeeld','Lettersoep','Woorden bouwen','Splitsen')
+groups.push('Dieren','Verbanden','Speuren','Uitdaging')
+// 32 tot 39 staan in schrijven.js, 40 tot 43 in kleuren.js. Enkel achteraan toevoegen: voortgang wordt per nummer bewaard.
+games.push('Spoortjes','Vormen tekenen','Puntjes','Krijtbord','Cijfers','Letters schrijven','Mijn naam schrijven','Woordjes schrijven','Kleurplaten','Kleur op nummer','Kleur het na','Toverkwast')
+groups.push('Schrijven','Letters en cijfers','Kleuren')
+const fromAge=[2,2,2,3,3,5,4,5,3,3,2,3,3,4,3,4,2,2,2,2,3,3,3,3,4,4,4,4,5,5,6,6, 3,3,3,3,4,4,4,5, 3,4,3,3]
+const stages=[0,1,2,3,4]
+function initialSkill(child,i){
+ return {enabled:child.age>=fromAge[i],level:child.level,auto:child.auto,results:[],batch:0,rounds:Math.floor(child.stars[i]/5),done:child.stars[i]%5}
+}
+function restoreGames(child){
+ const old=child.skills
+ child.stars=games.map((_,i)=>child.stars[i]??0)
+ child.missed=games.map((_,i)=>child.missed[i]??false)
+ child.skills=games.map((_,i)=>{
+ const s=old?.[i]
+ if(!s||typeof s.enabled!=='boolean'||typeof s.auto!=='boolean'||!stages.includes(s.level)||
+ !Array.isArray(s.results)||s.results.length>10||!s.results.every(v=>typeof v==='boolean')||
+ !Number.isInteger(s.batch)||s.batch<0||s.batch>9||!Number.isSafeInteger(s.rounds)||s.rounds<0||!stages.includes(s.done))return initialSkill(child,i)
+ return s
+ })
+ if(!child.skills.some(s=>s.enabled))child.skills[0].enabled=true
+}
+function changeAge(years){
+ const child=profiles[active]
+ age=years;child.age=age;child.level=age-2
+ child.skills.forEach((s,i)=>{
+ s.enabled=age>=fromAge[i];s.level=age-2;s.batch=0
+ })
+}
+function available(){
+ return games.map((_,i)=>i).filter(i=>profiles[active].skills[i].enabled)
+}
+function roundSize(child,i){
+ if(i>=40)return 1 // een kleurtekening is meteen een hele ronde
+ return child.age<4&&child.skills[i].done<3?3:5
+}
+function score(s){return s.results.filter(Boolean).length}
+function adjust(s){
+ if(!s.auto||s.batch!==0||s.results.length!==10)return
+ const hits=score(s)
+ if(hits>=9)s.level=Math.min(4,s.level+1)
+ if(hits<6)s.level=Math.max(0,s.level-1)
+}
+const sleepOptions=[1,3,5,10,15]
+// 0 uit, 1 zacht, 2 normaal, 3 luider. Heel zacht kwam later en heeft nummer 4, zodat bewaarde keuzes blijven kloppen.
+const clickLevels=[0,.18,.36,.58,.07]
+let clickVolume=4
+// Achtergrondmuziek: 0 uit, 1 zacht, 2 normaal, 3 heel zacht.
+let musicLevel=3
+// Geluidjes: 1 zacht, 2 normaal, 3 heel zacht.
+let effectLevel=3
+let sleepMinutes=5
+let page=0,age=3,sound=true,audio,errors=0
+let active=0,profiles=[]
+const validName=name=>typeof name==='string'&&name.length<=18&&/^\p{L}[\p{L}\p{M}’' -]*$/u.test(name)&&name===name.trim()
+function newProfile(name,age){
+ const child={name,age,level:age-2,auto:false,stars:games.map(()=>0),missed:games.map(()=>false)}
+ restoreGames(child);return child
+}
+function validProfile(p){
+ return (validName(p?.name)||p?.name==='')&&[2,3,4,5,6].includes(p.age)&&
+ [0,1,2,3,4].includes(p.level)&&typeof p.auto==='boolean'&&
+ Array.isArray(p.stars)&&[16,32,games.length].includes(p.stars.length)&&p.stars.every(n=>Number.isSafeInteger(n)&&n>=0)&&
+ Array.isArray(p.missed)&&p.missed.length===p.stars.length&&p.missed.every(n=>typeof n==='boolean')
+}
+function useProfile(index){
+ active=index
+ const child=profiles[index]
+ age=child.age;level=child.level;auto=child.auto
+}
+try{
+ const s=JSON.parse(localStorage.getItem('kidslauncher-demo-v1'))
+ sound=s?.sound!==false
+ // Bewaard van voor "Heel zacht" de standaard werd: die volumes gelden niet meer, dus één keer alles zacht.
+ if(s?.quiet){
+  if([0,1,2,3,4].includes(s.clickVolume))clickVolume=s.clickVolume
+  if([0,1,2,3].includes(s.musicLevel))musicLevel=s.musicLevel
+  if([1,2,3].includes(s.effectLevel))effectLevel=s.effectLevel
+ }
+ if(sleepOptions.includes(s?.sleepMinutes))sleepMinutes=s.sleepMinutes
+ if(Array.isArray(s?.profiles)&&s.profiles.length&&s.profiles.every(validProfile)){
+ profiles=s.profiles
+ if(Number.isInteger(s.active)&&profiles[s.active])active=s.active
+ }else{
+ const initial=newProfile('Sam',[2,3,4,5,6].includes(s?.age)?s.age:3)
+ if([0,1,2,3,4].includes(s?.level))initial.level=s.level
+ initial.auto=s?.auto===true
+ profiles.push(initial)
+ }
+}catch{}
+if(!profiles.length)profiles.push(newProfile('Sam',3))
+profiles.forEach((child,index)=>{
+ restoreGames(child)
+ if(!Number.isInteger(child.character)||child.character<0||child.character>=names.length)child.character=index%3
+})
+useProfile(active)
+function save(){
+ Object.assign(profiles[active],{age,auto})
+ try{
+ localStorage.setItem('kidslauncher-demo-v1',JSON.stringify({profiles,active,sound,sleepMinutes,clickVolume,musicLevel,effectLevel,quiet:true}))
+ }catch{
+ document.querySelector('#storageWarning').hidden=false
+ }
+}
+// Mono PCM16, 16 kHz. Sources and licences in soundCredits.
+const samples={
+ "drop": "AAAMABcAIwApADQAQABLAFcAYgBuAHoAfwCLAJEAogCuALkAxQDLANYA6ADzAP8ACgEQARwBLQE5AUoBVgFcAWcBeQGKAZYBoQGtAbgBxAHbAecB+AEEAgkCIQIsAj4CSQJaAnICdwKPApQCpgK9AsMCzgLmAvECCAMUAx8DNwM3A1QDWQNlA3EDfAOTA6UDqwOwA8ID0wPZA+oD/AMNBBkEGQQTBBMEGQQTBBMEGQQZBBkEHgQTBBMEGQQZBB4EJAQZBB4EGQQZBB4EJAQkBBkEHgQZBA0EBwT8A/wDAQQHBPwD9gPwA/wD8APwA+oD5APqA+oD3wPZA9kD2QPfA9MD0wPNA8cDwgO2A7YDwgPCA8cDwgPCA8cDxwPNA80D0wPZA98D3wPfA98D5APfA98D3wPkA+QD6gPwA/AD8AP2A/YDBwT8A/wD/AMBBAcEAQQBBPwD/AP8A+oD6gPqA+oD8APqA+QD5APkA+QD2QPZA80D3wPZA9MD2QPZA98D0wPZA9kD2QPZA98D3wPZA98D3wPZA98D3wPkA+QD6gPwA/YD/AP8A/wDBwQNBBMEGQQTBB4EJAQqBCQEJAQeBB4EJAQqBDAEMAQ7BEcEQQQ7BEEEQQQ7BDsEOwQ2BDsEMAQqBDYEMAQqBCQEKgQkBBkEJAQeBCQEJAQkBCQEKgQqBB4EJAQkBCQEHgQkBBkEGQQZBBMEHgQZBBkEHgQeBBkEGQQTBBMEDQQHBAEEAQQBBAEEAQQBBAcEAQQBBAcEBwQBBAEEBwQBBAEEBwQBBA0EBwQHBA0EBwQTBBkEEwQkBB4EKgQqBCoENgQwBDAEKgQkBCoEKgQkBDAEKgQqBDYEJAQqBCoEJAQ2BCQEJAQeBBkEHgQeBA0EGQQkBB4EJAQqBDAEJAQqBCoEKgQkBB4EJAQkBDYEJAQ7BCoERwRHBDsETQRHBFgETQRTBE0EWARNBFgEagReBGoEXgReBF4EagReBF4EWARNBE0ERwRHBEcERwRHBDYEMAQwBDAEKgQkBCQEHgQZBB4EGQQTBA0EBwQTBAcEAQQBBPYD/APwA+oD8APwA/AD8AP2A+oD8AP2A/YD9gP2A/YD9gP2A/AD/AMBBPwD/AP8A/wDAQT8A/wDBwQNBA0EDQQTBBkEHgQeBCoEJAQqBCoEKgQwBDYENgQwBDAEMAQwBDAENgQwBDYEMAQ2BDYEKgQqBCQEJAQeBB4EGQQZBBkEGQQZBB4EHgQqBB4EHgQTBBMEGQQTBBMEGQQZBBkEEwQNBA0EEwQZBBkEDQQZBB4EDQQTBBMEEwQZBBkEGQQBBBkEDQQTBBMEDQQNBAcEDQQBBPwDBwT8AwcEEwQTBBkEEwQZBBkEGQQeBB4EJAQeBCoEMAQ2BEEEQQRHBEcETQRNBFMEWARTBF4EXgRqBGoEagRvBGoEewSBBIcEewSHBHsEgQSHBIwEkgSSBKQEngSkBJgEpASYBJgEngSYBKQEngSYBJIEkgSMBIwEgQR7BIEEdQR7BHsEbwR1BGQEXgReBFgEXgRNBEcETQRNBE0ETQQ7BDsENgQ2BCQEJAQeBB4EJAQeBBkEGQQeBBMEGQQTBBkEGQQZBBMEGQQTBA0EDQQHBAcEAQT8A/wD9gP8A/wD/AP8A/wD8AP2A/YD8AP2A/YD9gP2A/YD/AP8AwEEAQQBBAcEAQQBBAEE9gP2A/YD8AP2A/AD6gPwA/AD8APqA+oD5APfA98D2QPTA80DvAO8A7YDsAOwA6UDqwOrA6UDnwOfA6UDnwOZA5kDnwOTA5kDnwOlA5kDnwOfA58DpQOlA58DnwOlA6UDqwOrA6UDsAOrA7YDsAOrA7YDqwOwA6sDqwOrA6sDsAOlA7ADqwOlA58DnwOfA5MDjgOOA4gDggN8A3EDdgNxA3EDcQN2A3wDdgNrA2UDZQNZA2UDZQNlA18DXwNfA2UDawNlA2sDawNxA3EDawNxA2sDcQN2A3EDcQN2A3wDdgOCA3wDggN8A3wDggOIA4gDggN8A3wDiAN8A3wDdgN8A3wDggN8A3wDdgNxA2sDawNfA1QDVANOA0gDPANCAzwDQgM8AzcDNwMlAzEDJQMfAysDJQMfAx8DGgMaAxQDGgMfAxoDGgMUAxoDHwMlAx8DHwMfAx8DJQMxAysDJQMlAx8DGgMUAxQDGgMaAxQDCAMUAwgDAgP3AvEC4ALmAuAC6wLrAuAC4ALaAuYC4ALaAtoC2gLgAuYC5gLrAvEC4ALmAuYC6wLrAusC8QLxAvcC8QLxAvcC9wL9AgIDCAP3Av0CCAMOAwgD/QL9Av0CCAMIAwIDCAMIAwID/QICA/EC9wL3AusC4ALrAuYC5gLgAuAC2gLJAskCvQK9ArECpgKmAqACmgKUAo8CjwJ9AoMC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uAGKBiAIgQSbAeEBoQHuAJj/LgBWAVAB2gJfA7cCHQX/BXsESAOOA/ADAgOaAsQBLQEQAXoAsQJsAm4AFQKTA2UD4AL/Bb0HFwW1BGkFqABp//b+hv9iACwCxgRpBX8GowUXBVcF4AKp/6EBrAKWAR8DwwI8A/ADlAJzAWcBTAV6BTYECwYeBFcARAGUAnkBVAM8A5kDEQYzBkEEuwT9AiYChAEdADkBtABQAdQCiQLCA20GOAdyB/8FkgSOA7QAlwBRAJcAEv+x/an/tgOeBLUEUQU5Bi8FEwTMBBME1AKEARcAWP/KAZYBkAFVArYDSQKgAhME6QQABRIF5ANfA2wCiwDM/4sA8gF3An4B9wILBvkFOgWGBUEEpgLcAN3/egA0ANL/FgGsAqUD6gOkBAwF+Ab5BUYFUwQWAeIAkAHp/17/tABKAeIAsgFUA4MCSQK7BIsFOgUpBWUDEwQTBM8BSgH5ACIBvgG4AecBMgJ+AckCWASrAwwFtQSHBJgEKwNIA2ACrAIyAosA1AJ2AzwD3wOwAw4DjwLxAjICxwNkBFgEMQMaA8ID1QHEAb0CBwRuBUcEwgMHBEgDoALoAKn/4QHfA4MC5AMwBMwEngS9AqsD9gM2BIgDzQOHBGwCB/+1/y0BHQBtAesC9QR6BXoFCwbiBbAD5gJWAWIA4gA4AnMBkAGKAc8B5gIyAgoBmQPSBIgDDAU2BFQDggM4AjgCSQL+AU8CegD/ADgCfQIxAxQDVQI3A2YCQwLyAcMCTgPfA9MDlAI3A5kDlAIcAYUARAHUAlwBxQAJAsMC5wHhARUCoAK9AhUCBAJDAggDHgRZA/ECLALPAWEB9P+e/0AAMwGtAeEBsQICA8QBiQKaAvcCYQEiAWACDgPUAlUCtwLKAdQC/gFQAa4AmwHKAfkAsgHrAjIC2gKCA9kDQgO+AbcChAG0ABUC8QJrA6UD4AKxAqACoQGEAagAUQDhAZYBXAH+Af0CzgI+AsMC/QLOArwDNwNaAvECBAL+AdEARgDWAHkB8wBhAXwDwgMhAokC1ALJAtoCZQOCA9oCrAL+AcsAkQAzATkBeQEyAjcDQgPDAr0CiQL4AXMBbALsAfgB1QH5AH4BHAG+AeACLQEWAbgBvQJOA7cC5wGEAewBigHzAGEBSgHcAD8BRgB/AK0BvQK9Ar4BTwKQAc8BFQK9AkMC/gF+AX4BBQEuAAUBbQFtAV0A4gA8A7AD7AG5AHMB8gFrA0oBaACyAa0BlgEhAtEAUQC4AXcCGwKcACcBgwLKAYUAOgDA/3QAZwHv//r/mwGDAqwC8QLqA7wDdgMfA88BNACv/2gA+/4V/Sv+3f+j/ycBCAOpBGQEZAR2A18D8QKUAtQC8gF0AHX/7/9H/1P+vf26/xcACQJUA3sE3AWkBLcCoAL3As8B7AEFAUAAIwARAJ7/IgGKAXMBsgF+AdwAvwD4AZEAJgLVAdwAZgKPAqYC8gHrAk8CJwGKAaEBNADN/ln+RgBoAIf+xv/JAjwDtwKrA2QEDgM+AqACZgJcAen/OgChATQAKv+v/+n/hQBcAS0BpgIBBE4DuAG+AawC1QHnAS0BwP/j/8b/wP9p/zv/XQAsAusCdwIEAmYCAgM4Ar8AnAB6ALQA/wA5AbQA0QC+AdEAXAFWAT8BuAEzAVEAAAC0AJsBmgKhAYoBFANPAiwCZwE0ADoAVwBH/7b+wf5p/xABbQG/AGYCRwSvBNkDjwKaAhsCDAAq/zX/pP5B/7X/dAA5AaEB7AG+Ac8BvgEmAmYCFQKgAmACXwMZBI8CIgEyAuwBNACM/3v/Hv+v/xEAVwBJAn0CvAMNBJ4EkgQlAzICkAHuADoAegCS/2gA8wA5AdEAywDyARsCPgLPAb4BOAL4ASIB/wBdADoAXQAuACYCdwKJArcC/gGuACUDuv+5ADMGL/o/AVABnPs5/FAB1ALPAWsDDgiuBWEBZQMtAZr9+vrf/SMAh/7q/j8B3wMnAQkCOwRyAtEAegDLAKEBIwBO/gwAr/9T/mgA+AE+ApkDBwSwAxoD3AAv/zX/d/1E/Ov9kv+p/0AAoQHaAmsDWQMrAzEDwwL5AEsA/wDS//v+av4I/t7+NAAAANwAoAKPAgUBsgHhAXQAaAB/AHoAFgEJAiYC4gARAKn/1/9LAOr+7/8hAncCCgG5ANYAr/81/xn+Af90AMUAiQKfAw0E9wKWAQUBqAB1/9P+mf41/6n/jP/j/6IA+QDVAbECsQI8A9oCmwHoANEAOgBp/0f/wP9GAAoBBQH/AOEBmwEQATMBOQHoAGEB+QC1/4z/mP/G//r/qAAmAjgCXAFQAfMAEAFiAMb/kv+5AD8BLQEKAfkA7gBB/zX/+/4MAMb/RgDKAT8B4QHDAuEBVwBS/8z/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igEhAnkBJwGFAF0A+QBhARsCJgLaAvECLAKEAdwASwB6ANEAogC/AOwBGwL+AdsBbQEQAQoBXAGyAeEBZwFWAQ8CSgFoAKIAxQBQAeEBZgLEAf8ACgGtAUkClgGoAK//iwDnAdsB+QDRALgBDwLEAbIB+QAnAf4B8gE/AeIADAAuAOwBfwAH/0z/IQLZA74Bo/+G/+sC0wP5AA3/r//3Al8Db/8I/uwBtQQtAYr8SwCoBfgB7PyuAMwEEQDO/YwEwgOx/RAB9gOnAX0C+AFEAaYC8wAsAicBX/7rAqwChQDj/9YAZATT/mEBUQWDAooB9wIHBCcBHQBDAggD3f9XADkBMgJ/ALQAAgMfA0MCNwM8Az8BOAKnAVUCpgLnATkBnAAcAQ4DLALKARoD8gEKAW0BkAHJAhQD5gKOA48CkQDzAOgA6AA5AfAD8QIhAo8CvgEcAbgBpgLrAmwC2wHnAagAtAAWAaEB1QFJAg8CXAHWAHkB8gG4ASYCFQKEAfMAegDRACIBhAGxAsQBmwHUAkoB7/+WAU8CkAE/Ab4B4QF+AUAAIgEhArgBCQL9As4CrQH4AWwCBAImAkQBMwGyAb8AcwGbAZABpgI3A+cB+QBVAlkD/QKsAiwC+AEAAMb/8wAsAk4DwgOfA2UDQgNgAjICMgLbAVoC1ALaAgIDSAM+AiYCtgNHBLsEjASlAxQD+AFKAYoBjwLDAjcD2QOwA/EC1AICA1UCTwKmAjcDNwMsApABkAFKAYQBzgJ2A1kDSAOfA6ACYQHcAPkAVgEnAeIAXAFgAlUCZwHWAIoBCQLnAVYBHAGnAf8AIwAdAJEA8wB5AecBlAK2A70CoAIVAiIBEAEjAIsAkAGyASwCbAJPAqACLAJDAqYCZQNrA7cCLAKEAf4BmwEKAVAB/gElA84CbAJsArcC9wImAm0BDwK2AxoDyQJ3AoIDNwPPASEC8gGPArIB/wDWAFYBVQI4AuwBdwJ9AkkCOAKDAtQCdwKhAbkAvwBKAUQBMwHPAbgBrQGKAYUA0v8uAJAB/gEVAk8CLAJVAsQBBAJyArIBVgG4AaEBmwGtATIC7AEKAb8AywAbArECbALgArECWgLhAZABfgEbAh8DWQPxAoMCHwP3AkMCrQFnATMBYAIdBQgDzwHbAZQCcQNeBOQDvAO9AgQCkwNZAyECbgB/AGwCVAPBBGoEuAEKAUMCHgQeBBsC7gBWATICqwO8A+wB+v8nARoD/AP9AuEBYQEtAUgDewTJAosA1gBDAusC2gJgAv8AuQAyAnYDxwP3As8B2wE8A6UD/QKnAZEAkAHHA+QDpgKUAggDSAN5ATcDJARsAnoAJgINBJMD+AH+AQIDGwKxAjAEFwVOA78AlAK8Aw4D/gGDApQC8QIIA3YDdgOZA0kHiQckBHUEdAUXBRQDOQFQAf0CwwJKAQYAdAA+AoIDBAIuAFcALALxAiUDHgSSBE0ESAP9AloCRgBQARoDDQQlAxoDbwQWBvQF0wM3AzYEHgT3AuwBOAI+AioEMASMBNgE2QMxAz4CzwFKAbgBmgJDAlUC0wPSBHoFowVuBRcFaQXXBXsEGwKcAAYAlwCnAXEDBwS8A1QDvAOlA7wDawNsAooBQwKMBAcEfQJlA9MDtwIxA6kElAKRAIMC7wTaAlwBYAKhAdUB/QLgAoQB6AAFAUkCsQLsASwCmARzBpcFNAU6Be8EsAMJAm0BhAG+AbkAEQC0AHICJQNIA1QDYAKlA68EOwS2AzQFLgacBjIHPgdnBlMEDgOhAX8Ae/9B/10AYQHOArwD/AMMBYsFgQT8A20GSQfoBa8EwQRABYsFrgV7BHYDcQNZA48CJgJ9AlkDsAMlA4MCVQI5AdsBYAJDAvADtAUWBk0EJQP2A6QEnQWGBbUE6gOUAsz/tv4MABEAhAEOAyECKQAAAJcAPgIABe4FowU3A1EANf/LAAAFMgcsB1wGnQV8A8kC3gRcBoYFwQTqAwQCIgHEARME0QULBtgEPANWAa4A+QB3AowE3AWuBdMDtwJfA58DXgTXBcUFewS8A7YDKwOJAggD9wI+AhUCzgKfAzYE0gRABSkF9QS2AzEDEgVpBUwF3AVXBQcE2gI8A8kC4QF+AXQAgf9GACYCBQEv/6IA5wHmAjYE0wMZBBIFagQqBHUEAQTTA/ECYAIfAzcDfQLVAZsBYgBGANwAygGbAZABGgN1BCoEdQRkBEcEsAOPAtsBYALsAXICggMHBNkDiQIbAuwBTwICA5oCVgFJAtQCHwMTBPADdgOIAxME7wQ6BQ0ExwO8A6ACiAOwA7gB4gBhAfIByQKwAx8DOAIVAloCiQJ+AfT/fwAcAS4AAADFAEkCwwLsAcoBdwLJAtoCrALkAyoEawM8A/0CdwKrAzsEagT8A7cCGwItAcb/uv9nAfMAogDPAfcCcQOHBHUEOwQ7BAIDlgEJAisDvAPmAgkCJgKmAhQDYAImAnMB0QAWARsCvgGuALr/XQBzAcQB5wHEAVUCFAOmAgkC9wK9AtsBoALmAqcBrQHKAWEBUAHRADkBvgFEARwBVgEyAlUCVQImAicBSgEEAnMBZwEEAtoCZQMIA30CzgJrA6UDJQNzAWgAQABKATgCoQEnAf8ALQGQAaEBDwIaA+oD6gNIA7ECfQLxArECmwF+AX4BeQHVAb4B/gGgArECVQLKAYQB8wC0ALIBIQJaAskCNwNfA7cCLAIEAmACBAK4AeEB5wFhAS0B7gDuAMsAtAC/ADkBmwHKAT8BvgEUAyUD2gK4AQUBPwGEAbIBCQJVAggDGgMUA04DGgPJAmACzgLgAokCdwLhASYCGwLyAYQBVgFzAS0BhAGEATkB7AGxArECmgKPAhQD4AIPAr0CmgK4ATMBLQGyAVoCOALnAcQBBAKmAgIDMQMIAzwDawOgApsBmwHnATgCDwK4AdUBkAEzASIBuAFVAn0CBAIbAlABXQDFABUCfQIyArgBxAFmArECyQJ3Ak8C7AFaAg8CkAH+AeEBxAEsAtUBkAFhAUsAdABzAX4BCgEFAS0BlgHKAdUB+AEhAqwCtwI+AtsBPgJyAvIBcwFEAcQBrQEcAfMA4QFVAuEBuAGhATMBcwHyAeEBLQFKAfgBDwIJAncCPgK3AqACGwIbAjICLAKtAVYBHAHzAFABoQEEAoMCoAJgAtsBcwGtAecBDwKJAuYCvQIVAuwB7AHPAUQBkQB6AMsA+QDoAG0BTwIhAkoBbQGbAc8B5wHhAewBPgJaAg8CfgEKAW4AKQBdAGIAbgCuAKIA+QAiAdYA7gCQASECbQEzAbgBIQIhAr4BXAFzAaEB8wBRAEsArgAFAUoBEAEFAYoBZgLJAqwCWgIbAo8CvQIhAsQBfgHoANwAtAA0ADQAkQD/ACIBIgEWARYBeQGhAaEBpwHVAdUBoQFcAS0BlgF5AVABJwHRAO4A7gDWAKgAQABuALkACgEnAWcB/gEhAuwBpwGEAX4BZwFhAT8BMwFtAWEBEAG0AMUA7gD5ALkAOgBAALQA4gDFANwA7gDoAOIAuQC0AP8ARAE/ARYB/wDiAKIAlwBoANEAJwG0AF0AdABLAPr/NABXAGgAuQC/ABABvgGyAZsBeQFnAVYBJwG/AKIAnAB6AH8AXQAGAAwADAAdAOP/zP8XAG4AvwCuAIUAtACoAIUAFgHiAEsAYgCoAGgAFwBXAG4AOgCLACIBBQG/AOgALQHLAHQAvwDWAKgAvwDLAIUAnADcAHoA4/8AALr/Xv+6/5j/o/80AGgAaAB/AIsA+QBzAX4BkAEiAdEA7gDWAEsAuv+Y/6n/tf/v/+n/9P8RAHQArgCXAKIA8wC0AHQALgBXAF0ANABXAHoAegAdAB0AYgBiACkAHQARAO//kv+j/+//wP/G//r/BgAMAEsAegCXAIUAIwC6/+P/HQA6AEsANAA6AIUAxQB0AEYAQABLAH8AiwBAAAAALgBLACMA3f/v/xEA0v/G/+//7//G/6//Xv+e/7r/nv/0/wwAHQAXAGgAVwDp/1EAaADj/wYAbgAMAOn/BgBRAAYAuv+v/7X/mP+1/7X/jP8XACkAjP/p/yMAzP/S/9L/r//G/+P/AADj/2//wP8uAKn/7//p/4z/NAAdANf/HQDj/5j/tf/A/8D/AADM/6P/1/+j/4b/jP+B/9f/WP+6/9L/SwCv/xABxv91/74Bd/08A2b9uQBAAIL+fgGT/iMA1/8AAMz/tf+1//T/Ev+FALb+UQDp/w3/1gA2/rkAo/9S/3oA8P4RAK//TP97/5j/GP+1/7X/Af8jAB7/9P9GADv/XQDA/+n/NACe/9f/tf+Y/7X/LgDA/5j/+v/A/zQAFwAjANf/zP+1/6n/nv9M/57/Xv+B/17/kv/S/8D/wP+M/5L/gf9H/17/af8e/3X/o/9v/9L/ZP+M/9f/ZP/A/4b/df+B/yr/o//S/2n/xv+6/57/wP+1/8b/qf+M/3X/Uv+B/3X/hv9H/6n/r/9p/+n/df+j/wwA1/8dAAYA1/8jAO//qf/0/5L/Xv+S/w3/o/+p/0f/7/+S/7r/AACS/8b/tf+1/8D/1/+v/8z/nv9v/2T/R/8XAIUASwDp/57/5P4q/xL/TP+1/8z/HQA0ANf/BgCp/2T/ZP8v/1L/hv/6/0YASwBLAOn/tf9e/xj/Df8B/0f/o//p/xcADADv/5j/df9H/xj/af9k/7X/KQDM/wwA9P9p/3X/9v7Z/h7/9v57/6P/uv9LACkAKQBGAN3/qf97/1j/e/9v/7r/7//0/9L/wP+G/17/Uv8H/yT/O/+G/9L/AAAGANf/o/+M/zX/O/91/6P/4//X//T/zP/M/4z/TP8Y/w3/Uv9M/3v/mP+v/93/mP+v/3v/af9k/0H/kv+S/93/tf/d/xEA3f+6/2T/gf9e/yr/af9p/6n/uv/G/9L/r/+6/5L/Xv9v/6n/wP/G/9f/9P/v/7r/xv+1/3v/e/9v/2//hv+Y/8D/r/+v/6n/mP+Y/3v/qf+p/6n/4//d//r/AADG/7X/nv+S/2//kv+e/6n/4//X/+n/3f/A/8D/o/+j/6P/r//A/6//1//j/9f/6f/A/8b/o/+Y/6//mP+6/7X/4//d/9f/7//X/93/xv+1/8D/tf/G/9L/xv/S/9L/1/+6/7r/tf+j/7r/tf/A/8z/0v/X/9f/3f/S/9f/xv/G/8z/zP/d/8b/6f/d/9L/3f/M/9L/xv/S/9f/3f/d/+n/7//v/+n/6f/j/93/6f/p/+n/6f/v//T/7//j/+P/4//j/+//6f/0/+//7//v/+//7//v/+//7//v/+//9P/0//r/+v/6//r/+v/6//r/+v8AAAAAAAAAAAAA",
+}
+function prepareAudio(){
+ if(!sound||!window.AudioContext)return
+ if(!audio){
+ audio=new AudioContext()
+ audio.addEventListener('statechange',batteryChime)
+ }
+ batteryChime()
+ if(audio.state==='suspended')audio.resume().catch(()=>{})
+}
+document.addEventListener('click',prepareAudio,true)
+function tone(ok){
+ if(!ok&&!errors){errors=1;profiles[active].missed[game]=true;save()}
+ if(typeof sfx==='function')sfx(ok?'goed':'bijna')
+ else if(ok)playSample('drop',.27)
+}
+function playFriend(character=profiles[active].character){
+ if(typeof hum==='function')hum(character,clickLevels[clickVolume])
+}
+const buffers=new Map()
+let currentSound
+function stopSound(){
+ if(typeof stopHum==='function')stopHum()
+ if(!currentSound)return
+ const {source,gain}=currentSound
+ const now=audio.currentTime
+ gain.gain.setTargetAtTime(0,now,.006)
+ source.stop(now+.035)
+ currentSound=null
+}
+function playSample(name,volume){
+ if(!sound||!audio||!volume)return
+ if(currentSound?.name===name)return
+ stopSound()
+ if(!buffers.has(name)){
+ const bytes=Uint8Array.from(atob(samples[name]),c=>c.charCodeAt(0))
+ const pcm=new DataView(bytes.buffer)
+ const buffer=audio.createBuffer(1,bytes.length/2,16000)
+ const channel=buffer.getChannelData(0)
+ for(let i=0;i<channel.length;i++)channel[i]=pcm.getInt16(i*2,true)/32768
+ buffers.set(name,buffer)
+ }
+ const source=audio.createBufferSource()
+ source.buffer=buffers.get(name)
+ const gain=audio.createGain()
+ gain.gain.value=volume
+ source.connect(gain).connect(audio.destination)
+ currentSound={name,source,gain}
+ source.onended=()=>{if(currentSound?.source===source)currentSound=null}
+ source.start()
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSound()})
+function soundCredits(){
+ show('<header class="profiles"><button aria-label="Terug" onclick="parents()">‹</button>Geluidsbronnen<span></span></header><div class="parent"><small>De muziek, het neuriën en de geluidjes worden door de app zelf opgewekt.</small><small><a target="_blank" rel="noopener noreferrer" href="https://freesound.org/s/451126/">Waterdruppel</a> · bolkmar · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></small></div>')
+}
+const coats=[
+ ['#86e1ff','#5878eb'],['#ffb9da','#ff71a2'],['#ffbf57','#f57b45'],
+ ['#da9256','#a75938'],['#ffda57','#fa8636'],['#ffe2ac','#bf693c'],
+ ['#bca1ff','#8465e0'],['#ffabb5','#f57491'],['#ffdc4c','#79dafa']
+]
+function buddy(pose,character=profiles[active].character){
+ const roundEars='<circle cx="23" cy="31" r="13"/><circle cx="77" cy="31" r="13"/>'
+ const ears=[
+ '<path d="M22 51Q-2 40 14 21Q26 10 34 36M78 51Q102 40 86 21Q74 10 66 36"/>','<path d="M28 42C-1 0 36-9 43 35M58 35C68-14 106 23 85 29Q79 31 76 23L72 43"/>','<path d="M20 53 12 20 44 34M56 34 88 20 80 53Z" fill="black"/>',
+ roundEars+'<circle cx="23" cy="31" r="5" fill="black"/><circle cx="77" cy="31" r="5" fill="black"/>',
+ '<path fill="black" d="M37 18Q50 0 63 18Q87 11 86 33Q104 42 92 59Q103 81 80 82H20Q-3 81 8 59Q-4 42 14 33Q13 11 37 18Z"/>'+roundEars,
+ '<path fill="black" d="M39 32Q12 8 4 48Q0 77 23 62ZM61 32Q88 8 96 48Q100 77 77 62Z"/>',
+ '<path d="M16 57L11 15Q50 42 89 15L84 57Z"/>',
+ '<path d="M20 50Q-9 12 16 17L45 31M80 50Q109 12 84 17L55 31"/>',
+ '<path d="M40 34Q39 16 28 12M60 34Q61 16 72 12"/><circle cx="27" cy="11" r="5" fill="black"/><circle cx="73" cy="11" r="5" fill="black"/><path d="M22 51C-6 28-4 78 21 73M78 51C106 28 104 78 79 73"/>'
+ ][character]
+ const markings={
+ 3:'<ellipse cx="50" cy="60" rx="12" ry="10" stroke-width="2"/><path d="M47 56h6l-3 2Z" fill="black"/>',
+ 4:'<path d="M44 56L50 61 56 56Z" fill="black"/><path d="M19 61h10M71 61h10" stroke-width="3"/>',
+ 5:'<circle cx="31" cy="51" r="13" fill="#c9834f" stroke="none"/><ellipse cx="50" cy="56" rx="5" ry="3" fill="black"/>',
+ 6:'<circle cx="32" cy="51" r="17"/><circle cx="68" cy="51" r="17"/>',
+ 8:'<path d="M22 73H78L73 80H27ZM34 87H66" fill="black"/>'
+ }
+ const ink='#302548'
+ const smile='<path fill="'+ink+'" d="M42 60Q50 63 58 60C57 73 43 73 42 60Z"/><path fill="#ff8390" stroke="none" d="M45 66Q50 62 55 66Q50 72 45 66"/>'
+ const mouth=pose==='sleep'?'<ellipse cx="50" cy="63" rx="3" ry="3.6" fill="'+ink+'"/>':
+ character===7?'<ellipse cx="50" cy="61" rx="13" ry="8" fill="#ff718b"/><path d="M45 60v2M55 60v2"/>':
+ character===6?'<path d="M44 59H56L50 67Z" fill="#ff922d"/>':
+ character===2?'<path d="M47 58h6l-3 3zM50 61q-4 8-10 2m10-2q4 8 10 2"/>':
+ character===3?'<path d="M44 63q6 7 12 0"/>':
+ character===5?'<path d="M44 62q6 6 12 0v5a6 6 0 01-12 0Z" fill="#ff6d8d"/>':smile
+ const eyes=pose==='sleep'?'<path d="M25 51q7 8 14 0M61 51q7 8 14 0"/>':pose==='jump'?'<path d="M24 54q8-12 16 0M60 54q8-12 16 0"/>':
+ '<g class="pupils" stroke="none">'+[33,67].map(x=>'<g transform="translate('+x+' 50)"><ellipse rx="7.6" ry="9.4" fill="white"/><ellipse cy="-.6" rx="6.8" ry="8.6" fill="'+ink+'"/><path d="M-5 3Q0 6 5 3Q0 11-5 3" fill="#7651ad"/><circle cx="-2" cy="-4" r="2.65" fill="white"/><circle cx="3" cy="1" r="1.25" fill="white"/></g>').join('')+'</g>'
+ const paws={
+ wave:'<path class="hello-paw" d="M22 75C5 73 0 52 8 51Q15 50 21 62"/><path d="M78 64Q94 77 76 81"/>',
+ point:'<path d="M22 66Q6 77 24 81"/><path class="reach" d="M76 65C105 50 104 73 78 77"/>',
+ jump:'<path d="M22 70Q0 56 6 46Q13 42 21 56M78 70Q100 56 94 46Q87 42 79 56"/>',
+ think:'<path d="M19 74Q23 63 33 61C46 60 39 73 28 79M78 66Q92 78 76 81"/><path d="M22 39l9-3"/>',
+ sleep:'<path d="M17 71Q38 62 44 76Q43 88 23 82M83 71Q62 62 56 76Q57 88 77 82"/>'
+ }
+ const face=character===2?'<path d="M10 55l12 3M9 65l13-2M90 55l-12 3M91 65l-13-2" stroke-width="2.8"/>':character===1?'<path d="M22 17l6 13M75 18l-7 12" stroke-width="3"/>':''
+ const feet='<path class="feet" d="M25 83C9 100 43 101 40 88M75 83C91 100 57 101 60 88"/>'
+ const body=character===0?'<path d="M19 48C12 30 30 20 39 29Q50 12 62 29C79 20 88 34 81 48Q97 55 84 70Q93 86 72 87Q59 99 50 89Q35 99 25 86Q6 86 16 70Q1 56 19 48Z"/>':'<path d="M22 84Q6 73 16 48C25 21 75 21 84 48Q94 73 78 84Q70 98 50 91Q30 98 22 84Z"/>'
+ const [coat,accent]=coats[character]
+ const blush=[23,77].map(x=>'<g transform="translate('+x+' 61)"><ellipse rx="6.1" ry="3.8" stroke="none" fill="#ff778c"/><path d="M-2 1l1-2m2 2 1-2" stroke="#ffd0c9" stroke-width="1.2"/></g>').join('')
+ const flower='<g transform="translate(74 28)" stroke-width="1.7" fill="#fffdf3">'+repeat(5,i=>'<ellipse cy="-6" rx="4" ry="5" transform="rotate('+72*i+')"/>')+'<circle r="4" fill="#ffb913"/></g>'
+ const extras=[
+ '<g transform="translate(36 -1) rotate(-12 14 14) scale(.28)" fill="#ffdb39" stroke-width="8">'+paths.ster+'</g><path d="M25 40q1-7 9-7" stroke="white" fill="none"/>',
+ flower,
+ '<path d="M39 31l3 5m8-7v7m10-5-3 5" stroke="#dd6a33" stroke-width="4"/>',
+ '<path d="M29 36l7-2m28 0 7 2" stroke="#713b31"/>',
+ '<path d="M42 32Q39 23 48 18L47 24Q56 16 63 23L54 33" fill="#ffb72b"/>',
+ '<path d="M41 34Q48 24 56 33L54 40" fill="#fff6dc" stroke="none"/>',
+ '<path d="M30 30q20 16 40 0Q49 21 30 30" fill="#8655bf" stroke="none"/>',
+ '<path d="M45 33C30 17 64 16 52 28Q45 32 48 23" fill="none" stroke="#df5378"/>',
+ flower
+ ][character]
+ const badge=[
+ '<g transform="translate(40 71) scale(.20)" color="#ff4278" stroke-width="10">'+paths.hart+'</g>',
+ '<path d="M40 77l15-3-7 12Z" fill="#ff853a"/><path d="M54 74l4-3m-3 5h5" stroke="#30996b"/>',
+ '<path d="M32 73Q50 80 68 73" stroke="#008488" stroke-width="5"/><circle cx="50" cy="81" r="5.5" fill="#ffdb37"/>',
+ '<path d="M50 78Q29 62 35 86L50 80Q71 94 65 71Z" fill="#46d8bc"/><circle cx="50" cy="79" r="4" fill="#13adad"/>',
+ '<g transform="translate(40 71) scale(.2)" fill="#ff8045" stroke-width="9">'+paths.ster+'</g>',
+ '<path d="M31 72Q50 80 69 72L50 89Z" fill="#fa4d62"/>',
+ '<path d="M36 74l5 4 5-4m8 0 5 4 5-4m-19 6 5 4 5-4" stroke="#7044a5" fill="none"/>',
+ '<path d="M33 87l-3-17m37 17 3-17M33 78h34v9Q50 94 33 87Z" fill="#578aff"/>',''
+ ][character]
+ const spark=pose==='jump'?'<g class="spark" fill="#ffdb38" stroke-width="1.6"><path d="M8 16l3 7 6 2-6 3-3 7-2-7-6-3 6-2Z"/><path d="M91 7l2 7 7 3-7 2-2 8-3-8-6-2 6-3Z"/></g>':''
+ const drawing='<g class="picture-buddy" style="--accent:'+accent+'" stroke="'+ink+'" stroke-width="2.8" fill="'+coat+'">'+
+ '<g class="pal"><g class="accent ears '+(character===8?'wings':'')+'">'+ears+'</g>'+feet+body+
+ '<path d="M19 69Q35 94 81 72Q73 93 50 90Q25 92 19 69" fill="'+accent+'" opacity=".32" stroke="none"/>'+
+ extras+blush+face+'<g class="patch">'+(markings[character]||'')+'</g>'+eyes+mouth+badge+paws[pose]+'</g>'+spark+'</g>'
+ return '<span class="buddy pose-'+pose+'">'+svg(drawing)+'</span>'
+}
+const moon='<button class="moon" aria-label="Slaapstand" title="Slaapstand" onclick="sleepNow()">'+icon('maan')+'</button>'
+const lock=document.querySelector('#lock'),wake=document.querySelector('#wake'),footer=document.querySelector('footer')
+let wakeTimer=null,returnFocus
+let idleTimer,sleepAt,parentTimer
+function resetIdle(){
+ if(!lock.hidden)return
+ clearTimeout(idleTimer)
+ resetParentTimer()
+ sleepAt=Date.now()+sleepMinutes*60000
+ idleTimer=setTimeout(sleepNow,sleepMinutes*60000)
+}
+for(const event of ['pointerdown','keydown','click'])document.addEventListener(event,resetIdle,true)
+function resetParentTimer(){
+ clearTimeout(parentTimer)
+ if(screenBox.querySelector('#delay,.keypad,.profiles,.picker,.parent'))parentTimer=setTimeout(closeParentScreens,60000)
+}
+function closeParentScreens(){
+ if(screenBox.querySelector('#delay,.keypad,.profiles,.picker,.parent'))home(0)
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){cancelWake();closeParentScreens()}
+ if(!document.hidden&&lock.hidden&&Date.now()>=sleepAt)sleepNow()
+})
+function sleepNow(){
+ closeLight()
+ stopSound()
+ clearTimeout(idleTimer)
+ closeParentScreens()
+ const playing=!screenBox.querySelector('.picker,.profiles')
+ lock.dataset.character=playing?profiles[active].character:0
+ document.querySelector('#sleepFriend').innerHTML=buddy(batteryPose('sleep'),Number(lock.dataset.character))
+ document.querySelector('#sleepText').textContent=playing?'Tot straks, '+profiles[active].name+'!':'Slaapstand'
+ returnFocus=document.activeElement
+ screenBox.inert=footer.inert=true
+ lock.hidden=false
+ wake.focus()
+}
+function cancelWake(){
+ clearTimeout(wakeTimer)
+ wakeTimer=null
+ wake.classList.remove('holding')
+}
+function beginWake(){
+ if(wakeTimer!==null||lock.hidden)return
+ wake.classList.add('holding')
+ wakeTimer=setTimeout(()=>{
+ cancelWake()
+ lock.hidden=true
+ resetIdle()
+ screenBox.inert=footer.inert=false
+ if(returnFocus?.isConnected&&returnFocus!==document.body)returnFocus.focus()
+ else screenBox.querySelector('button')?.focus()
+ },2000)
+}
+wake.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ wake.setPointerCapture(e.pointerId)
+ beginWake()
+}
+wake.onpointermove=e=>{
+ if(e.isPrimary&&document.elementFromPoint(e.clientX,e.clientY)!==wake)cancelWake()
+}
+wake.onpointerup=wake.onpointercancel=e=>{if(e.isPrimary)cancelWake()}
+wake.onblur=cancelWake
+wake.oncontextmenu=e=>e.preventDefault()
+wake.onkeydown=e=>{
+ if(!['Enter',' '].includes(e.key))return
+ e.preventDefault()
+ if(!e.repeat)beginWake()
+}
+wake.onkeyup=e=>{if(['Enter',' '].includes(e.key))cancelWake()}
+
+function choosePlayer(offset=0){
+ document.title='Op avontuur'
+ if(!profiles[0].name&&profiles.length===1)return editProfile(false)
+ const visible=profiles.slice(offset,offset+4)
+ const previous=offset?'<button aria-label="Vorige" onclick="choosePlayer('+(offset-4)+')">‹</button>':''
+ const next=offset+4<profiles.length?'<button aria-label="Volgende" onclick="choosePlayer('+(offset+4)+')">›</button>':''
+ show('<header class="picker">'+moon+'Wie speelt er?</header><div class="players"></div><div class="playerNav">'+previous+'<button class="parents" onclick="parents()">Terug</button>'+next+'</div>')
+ const list=screenBox.querySelector('.players')
+ visible.forEach((child,i)=>{
+ const index=offset+i
+ const button=document.createElement('button')
+ const character=child.character
+ const badge=profiles.slice(0,index).filter(p=>p.character===character).length-1
+ const symbol=badge<0?'':profileIcons[badge%profileIcons.length]
+ button.innerHTML='<span class="portrait">'+buddy('wave',character)+(symbol?'<span class="badge">'+icon(symbol)+'</span>':'')+'</span>'
+ const caption=document.createElement('span')
+ caption.textContent=child.name||'Speler'
+ button.append(caption)
+ button.setAttribute('aria-label',caption.textContent+', '+names[character]+(symbol?' met '+symbol:''))
+ button.onclick=()=>{useProfile(index);save();home(0)}
+ list.append(button)
+ })
+}
+const apps=['🎬 YouTube Kids','🧱 LEGO DUPLO','🎨 Sketchbook','🎧 Spotify Kids','📷 Camera','🖼️ Galerij']
+const allowed=()=>apps.map((_,i)=>i).filter(i=>Array.isArray(profiles[active].apps)&&profiles[active].apps.includes(i))
+function parents(){
+ show('<header class="profiles">Ouderzone<button onclick="home(0)" aria-label="Sluiten">×</button></header><div class="parent"><small></small><button onclick="approve()">Apps goedkeuren ›</button><button onclick="settings()">Profielen, spelletjes en geluid ›</button><button onclick="choosePlayer()">Van speler wisselen ›</button><button onclick="parentCheck(0,true)">Naar standaardlauncher ›</button><button onclick="soundCredits()">Geluidsbronnen ›</button><small>Demo · Na 1 minuut zonder invoer sluit de ouderzone.</small></div>')
+ screenBox.querySelector('small').textContent=profiles[active].name+' · '+allowed().length+' apps goedgekeurd'
+}
+function approve(){
+ show('<header class="profiles"><button onclick="parents()" aria-label="Terug">‹</button>Apps goedkeuren<button onclick="home(0)" aria-label="Klaar">✓</button></header><div class="parent"><small></small>'+apps.map((name,i)=>'<label>'+name+'<input type="checkbox" '+(allowed().includes(i)?'checked':'')+'></label>').join('')+'</div>')
+ screenBox.querySelector('small').textContent='Voor '+profiles[active].name+' · wijzigingen worden meteen bewaard'
+ const boxes=[...screenBox.querySelectorAll('input')]
+ boxes.forEach(box=>box.onchange=()=>{profiles[active].apps=boxes.flatMap((b,i)=>b.checked?[i]:[]);save()})
+}
+function desktop(){
+ show('<div class="desktop profiles">One UI Home<small>Tabletbeheer · simulatie</small><div>⚙️　 🛍️　 📁　 📷</div><button onclick="home(0)">Terug naar KidsLauncher</button></div>')
+}
+function launch(i){
+ if(!allowed().includes(i))return home(0)
+ show('<div class="desktop">'+apps[i]+'<small>Voorbeeld van een geopende app</small><button onclick="home('+page+',true)">Terug naar mijn apps</button></div>')
+}
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+function sunArt(){return '<g fill="#ffdf4b">'+repeat(12,i=>'<rect x="-4" y="-68" width="8" height="16" rx="4" transform="rotate('+i*30+')"/>')+'<circle r="44"/><path d="M-15-6v5m30-5v5M-9 10Q0 21 9 10" fill="none" stroke="#743f30" stroke-width="5" stroke-linecap="round"/></g>'}
+// Bij elk scherm wordt de achtergrond opnieuw getekend; dankzij de klok gaat elke beweging verder waar ze was.
+const since=(duration,offset=0)=>'animation-duration:'+duration+'s;animation-delay:-'+((performance.now()/1000+offset)%duration).toFixed(2)+'s'
+const drifting=(x,y,duration,size=1)=>'<g class="wolk" transform="translate('+x+')" style="'+since(duration,(x+240)/1320*duration)+'"><use href="#cloud" transform="translate(0 '+y+') scale('+size+')"/></g>'
+function landscape(n){
+ return `<svg class="scene" aria-hidden="true" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice">
+ <defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="${['#60cbff','#aa94ff','#ffad8b'][n%3]}"/><stop offset=".65" stop-color="#fffddd"/></linearGradient>
+ <linearGradient id="avond" x2="0" y2="1"><stop stop-color="#6d5bb8"/><stop offset=".3" stop-color="#ff8e7a"/><stop offset=".62" stop-color="#ffd98a"/></linearGradient>
+ <linearGradient id="nacht" x2="0" y2="1"><stop stop-color="#0c1445"/><stop offset=".65" stop-color="#3a4a9c"/></linearGradient>
+ <g id="cloud" fill="white"><rect width="167" height="37" rx="19"/><circle cx="55" r="32"/><circle cx="99" cy="-8" r="42"/></g>
+ <g id="pine"><rect x="-7" y="-35" width="14" height="45" rx="5" fill="#986137"/><path d="M0-128L-37-60H-23L-49-16Q0-4 49-16L23-60H37Z" fill="#168a78"/><path d="M0-128L-37-60H-23L-49-16L0-10Z" fill="#28b58c"/></g>
+ <g id="flower">${repeat(5,i=>'<ellipse cy="-8" rx="5" ry="7" transform="rotate('+72*i+')"/>')}<circle r="5" fill="#ffb01f"/></g></defs>
+ <rect width="1000" height="600" fill="url(#sky)"/>
+ <rect class="avond" width="1000" height="600" fill="url(#avond)"/><rect class="nacht" width="1000" height="600" fill="url(#nacht)"/>
+ <g class="nacht" fill="#fff8d6">${repeat(3,g=>'<g class="twinkel" style="'+since(3+g*1.3,g)+'">'+repeat(12,i=>'<circle cx="'+(37+(i*3+g)*277%940)+'" cy="'+(14+(i*3+g)*89%215)+'" r="'+(1.4+(i+g)%3*.8)+'"/>')+'</g>')}</g>
+ <g class="maan"><g transform="translate(255 96)"><circle r="62" fill="#fff3b8" opacity=".16"/><circle r="45" fill="#ffeeb0"/><circle cx="-19" cy="-20" r="8" fill="#f3d98a"/><circle cx="23" cy="-24" r="5" fill="#f3d98a"/><circle cx="25" cy="20" r="7" fill="#f3d98a"/><path d="M-20-2q6 6 12 0M8-2q6 6 12 0M-9 14q9 8 18 0" fill="none" stroke="#7a5b2b" stroke-width="3.4" stroke-linecap="round"/></g></g>
+ <g class="zonval"><g class="sun" transform="translate(255 92)">${sunArt()}</g></g>
+ <g class="wolken">${drifting(-54,188,230)}${drifting(704,177,190)}${drifting(420,62,280,.62)}${drifting(919,136,210,.9)}</g>
+ <g class="vogels" style="${since(46)}" fill="none" stroke="#36618f" stroke-width="3.5" stroke-linecap="round"><path d="M0 120q8-9 15 0q8-9 15 0M44 142q7-8 13 0q7-8 13 0M38 100q6-7 11 0q6-7 11 0"/></g>
+ <g class="zweef" style="${since(9)}"><g class="balloon" transform="translate(844 79) rotate(10)"><path d="M-23 32L-10 67H10L23 32" stroke="#945a47" stroke-width="4" fill="none"/><rect x="-14" y="61" width="28" height="21" rx="5" fill="#b26436"/><path d="M-18 45Q-87-35 0-51Q87-35 18 45Z" fill="#ff5c58"/><path d="M-9 45Q-47-39 0-51Q47-39 9 45Z" fill="#ffdf60"/></g></g>
+ <path fill="#72b4cf" d="M0 315L153 147L340 320L582 301L724 194L799 265L918 147L1000 243V500H0Z"/>
+ <path fill="#fff" d="M109 196L153 147L207 197L167 185L155 199L139 184ZM870 195L918 147L961 197L924 183L910 199L901 185Z"/>
+ <path fill="#5cc586" d="M0 259Q166 164 465 277Q793 162 1000 281V600H0Z"/>
+ <path fill="#b3e764" d="M0 322Q305 176 677 296Q930 199 1000 237V600H0Z"/>
+ <path fill="#80d65a" d="M0 442Q460 560 1000 374V600H0Z"/>
+ <path fill="#50be75" d="M0 476Q185 508 340 600H0ZM1000 470Q804 537 649 600H1000Z"/>
+ <use href="#pine" x="29" y="337"/><use href="#pine" x="976" y="313"/>
+ ${repeat(24,i=>'<use href="#flower" fill="'+['white','#ff7495','#fff497'][i%3]+'" transform="translate('+(i%2?1000-(i*103%265):i*103%265)+' '+(512+i*41%84)+') scale('+(0.45+i%4*.19)+')"/>')}
+ <g class="donker" fill="#0d1c55"><path d="M0 315L153 147L340 320L582 301L724 194L799 265L918 147L1000 243V500H0Z"/><path d="M0 259Q166 164 465 277Q793 162 1000 281V600H0Z"/><path d="M0 322Q305 176 677 296Q930 199 1000 237V600H0Z"/><path d="M29 209L-8 277H6L-20 321Q29 333 78 321L52 277H66Z"/><path d="M976 185L939 253H953L927 297Q976 309 1025 297L999 253H1013Z"/></g>
+ <g class="nacht" fill="#fff27a">${repeat(9,i=>'<g class="vuurvlieg" style="'+since(5+i%4*1.7,i*2.3)+'"><circle cx="'+(60+i*211%900)+'" cy="'+(330+i*67%200)+'" r="9" opacity=".25"/><circle cx="'+(60+i*211%900)+'" cy="'+(330+i*67%200)+'" r="3.4"/></g>')}</g>
+ </svg>`
+}
+const art=[
+ '<g font-size="87" font-weight="1000" stroke="white" stroke-width="8" paint-order="stroke"><text x="5" y="81" fill="#427bef" transform="rotate(-12 33 60)">1</text><text x="53" y="69" fill="#fa5757">2</text><text x="102" y="87" fill="#8155db" transform="rotate(12 130 60)">3</text></g>',
+ '<g stroke="white" stroke-width="5" stroke-linejoin="round"><path fill="#ffce39" d="M77 5L122 79H32Z"/><rect x="14" y="40" width="60" height="60" rx="11" fill="#5385f4" transform="rotate(-10 44 70)"/><circle cx="112" cy="73" r="32" fill="#ff6374"/></g>',
+ '<path d="M91 68L129 103" stroke="#fff" stroke-width="29" stroke-linecap="round"/><path d="M91 68L129 103" stroke="#5544aa" stroke-width="19" stroke-linecap="round"/><circle cx="67" cy="44" r="39" fill="#70ddff" stroke="white" stroke-width="14"/><circle cx="67" cy="44" r="39" fill="none" stroke="#3555ac" stroke-width="8"/><path d="M67 20L74 35L91 38L79 50L82 67L67 59L52 67L55 50L43 38L60 35Z" fill="#ffdf41"/>',
+ repeat(2,i=>'<g transform="translate('+(i?108:52)+' 55) rotate('+(i?14:-14)+')"><rect x="-33" y="-44" width="66" height="88" rx="11" stroke="white" stroke-width="6" fill="'+(i?'#fb6183':'#5682fa')+'"/><path fill="white" d="M0 20C-45-8-13-30 0-14C13-30 45-8 0 20"/></g>')]
+function gameDrawing(i){
+ if(i===26)return lettering(([...profiles[active].name][0]||'A').toUpperCase()+'…')
+ if(i===27)return svg('<g fill="#295486" stroke="none"><circle cx="23" cy="50" r="13"/><circle cx="78" cy="31" r="13"/><circle cx="112" cy="31" r="13"/><circle cx="95" cy="65" r="13"/></g><path d="M50 12V88" stroke-width="4" stroke-dasharray="6 10"/>',135)
+ if(i===18||i===19||i===28){
+ const name=i===18?'bal':i===19?'haas':'vis'
+ const second=i===28?'translate(192 0) scale(-1 1)':'translate(99 41) scale(.55)'
+ return svg(iconShape(name)+'<g transform="'+second+'">'+iconShape(name)+'</g>',i===28?192:155)
+ }
+ if(i===25)return svg('<path d="M15 92V57H45V31H10M72 92V64H96V44H72" stroke="#264877"/><g transform="translate(52 0) scale(.4)" fill="#ffda38">'+paths.ster+'</g>')
+ if(i===17)return '<span class="shadow">'+drawings[i]+'</span>'
+ if(i===29)return lettering('Abc')
+ if(i===30)return lettering('k a t')
+ if(i===31)return lettering('2+?')
+ return drawings[i]
+}
+let canSwitch=false
+function switchPlayer(){choosePlayer()}
+function home(tab=page,external=false){
+ const extra=allowed()
+ external=external&&extra.length>0
+ const ids=external?extra:available()
+ const pages=Math.ceil(ids.length/4)
+ page=tab>=0&&tab<pages?tab:0
+ const cards=ids.slice(page*4,page*4+4).map(i=>{
+ const name=external?apps[i].split(' ').slice(1).join(' '):games[i]
+ const picture=external?'<div style="font-size:9cqw">'+apps[i].split(' ')[0]+'</div>':art[i]?'<svg aria-hidden="true" viewBox="-5 -6 170 122">'+art[i]+'</svg>':gameDrawing(i)
+ const stars=!external&&profiles[active].stars[i]
+ return '<button class="tile" onclick="'+(external?'launch':'start')+'('+i+')">'+picture+'<span style="font-size:'+(name.length>13?2.35:2.75)+'cqw">'+name+'</span>'+(stars?'<small>'+stars+' ★</small>':'')+'</button>'
+ }).join('')
+ show(`<div class="world">${landscape(external?1:page)}
+ <div class="hill"></div><div class="say">${external?'Kies een app!':'Kies een<br>spelletje!'}</div>
+ <button class="plain" id="friend" aria-label="Speel met je figuurtje">${companion('wave')}</button>
+ <h1><b></b>${external?'Mijn apps':'op avontuur!'}</h1>
+ ${canSwitch&&!external?'<button class="switcher" aria-label="Wie speelt er? Van kind wisselen" onclick="switchPlayer()">'+buddy('wave',profiles[active].character)+'<i>⇄</i></button>':''}
+ <button class="gate" aria-label="Ouders" title="Ouders" onclick="parentCheck()"><svg viewBox="0 0 24 24" style="width:3cqw;height:3cqw" stroke="currentColor" stroke-width="2.4" fill="none"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0110 0v3M12 15v3"/></svg></button>
+ <div class="shelf">${cards}</div><div class="pager">
+ ${pages>1?'<button aria-label="Vorige" onclick="home('+(page+pages-1)%pages+','+external+')">❮</button>'+(pages>5?'<span class="paginas" role="img" aria-label="Pagina '+(page+1)+' van '+pages+'"><b style="width:'+(100/pages).toFixed(2)+'%;left:'+(100*page/pages).toFixed(2)+'%"></b></span>':repeat(pages,i=>'<i class="'+(page===i?'on':'')+'"></i>'))+'<button aria-label="Volgende" onclick="home('+(page+1)%pages+','+external+')">❯</button>':''}
+ ${!external&&typeof openArcade==='function'&&arcadeAllowed?'<button class="hallButton" onclick="openArcade()">Spelhal</button>':''}
+ ${extra.length?'<button class="appKnop" onclick="home(0,'+!external+')">'+(external?'Spelletjes':appMenu.RASTER+'Mijn apps')+'</button>':''}</div></div>`)
+ const title=screenBox.querySelector('h1 b')
+ title.textContent=profiles[active].name
+ title.style.fontSize=Math.min(8,51/title.textContent.length)+'cqw'
+ const friend=document.querySelector('#friend')
+ let action=0
+ const actions=['jump','think','point','sleep']
+ friend.onclick=()=>{
+ playFriend()
+ clearTimeout(timer)
+ friend.innerHTML=companion(actions[action++%actions.length])
+ timer=setTimeout(()=>{friend.innerHTML=companion('wave')},1100)
+ }
+}
+function parentCheck(previous=0,exitRequested=false){
+ const a=pick([4,5,6,7,8,9])
+ const b=pick([4,5,6,7,8,9].filter(n=>a*n!==previous))
+ let digits=''
+ show('<header><button aria-label="Start" onclick="home(0)">'+icon('huis')+'</button>' + (exitRequested?'Naar One UI Home?':'Alleen voor ouders') + '<button aria-label="Sluiten" onclick="home(0)">×</button></header><small>'+(previous?'Niet juist. Probeer de nieuwe som.':exitRequested?'Bevestig om de kinderomgeving te verlaten (demo).':'Los de som op om de instellingen te openen.')+'</small><div class="row" style="font-size:7cqw">'+a+' × '+b+' = <output>_ _</output></div><div class="grid keypad">'+[1,2,3,4,5,6,7,8,9,0].map(n=>'<button>'+n+'</button>').join('')+'</div><button id="erase">Wis invoer</button>')
+ const output=screenBox.querySelector('output')
+ screenBox.querySelectorAll('.keypad button').forEach(button=>button.onclick=()=>{
+ digits+=button.textContent
+ if(digits.length===1){output.textContent=digits+' _';return}
+ if(Number(digits)!==a*b)return parentCheck(a*b,exitRequested)
+ if(exitRequested)desktop()
+ else parents()
+ })
+ document.querySelector('#erase').onclick=()=>{digits='';output.textContent='_ _'}
+}
+function profileList(){
+ show('<header class="profiles"><button aria-label="Terug" onclick="settings()">‹</button>Kindprofielen<button aria-label="Sluiten" onclick="home(0)">×</button></header><small>Kies wie er speelt</small><div class="children"></div><button onclick="editProfile(true)">+ Nieuw profiel</button>')
+ const list=screenBox.querySelector('.children')
+ profiles.forEach((child,i)=>{
+ const btn=document.createElement('button')
+ btn.setAttribute('aria-pressed',String(i===active))
+ const total=child.stars.reduce((sum,n)=>sum+n,0)
+ btn.textContent=(i===active?'✓ ':'')+(child.name||'Speler')+' · '+child.age+' jaar · '+total+' ★'
+ btn.onclick=()=>{useProfile(i);save();settings()}
+ list.append(btn)
+ })
+ const edit=document.createElement('button')
+ edit.textContent='Profiel wijzigen'
+ edit.onclick=()=>editProfile(false)
+ list.append(edit)
+}
+function nameKeyboard(input){
+ let draft=input.value
+ let upper=!draft,accents=false
+ const board=document.createElement('section')
+ board.className='keyboard'
+ board.setAttribute('aria-label','Naam invoeren')
+ board.innerHTML='<div><output></output><small></small></div><div></div><div></div><div></div><div class="actions"></div>'
+ screenBox.append(board)
+ const [display,top,middle,bottom,actions]=board.children
+ const preview=display.querySelector('output')
+ const counter=display.querySelector('small')
+ function close(confirm){
+ if(confirm)input.value=draft.trim()
+ board.remove()
+ input.focus()
+ }
+ function key(row,label,press,title=label){
+ const button=document.createElement('button')
+ button.type='button'
+ button.textContent=label
+ button.setAttribute('aria-label',title)
+ button.onclick=press
+ row.append(button)
+ return button
+ }
+ function update(){
+ preview.textContent=draft||'Typ een naam'
+ counter.textContent=draft.length+' / '+input.maxLength
+ confirm.disabled=!validName(draft.trim())
+ }
+ function add(letter){
+ if(draft.length>=input.maxLength||(!draft&&" -'".includes(letter)))return
+ draft+=letter
+ if(upper||accents){upper=false;accents=false;letters()}
+ update()
+ }
+ function letters(){
+ const rows=accents?['éèëêàáâäåæ','ïîíìöôóòøœ','üûúùçñÿ']:['azertyuiop','qsdfghjklm','wxcvbn']
+ for(const [i,row] of [top,middle,bottom].entries()){
+ row.replaceChildren()
+ if(i===2)key(row,'⇧',()=>{upper=!upper;letters()},'Hoofdletters').setAttribute('aria-pressed',String(upper))
+ for(const char of rows[i]){
+ const letter=upper?char.toUpperCase():char
+ key(row,letter,()=>add(letter))
+ }
+ }
+ key(bottom,'⌫',()=>{
+ draft=Array.from(draft).slice(0,-1).join('')
+ if(!draft){upper=true;letters()}
+ update()
+ },'Laatste letter wissen').className='wide'
+ mode.textContent=accents?'ABC':'éëï'
+ }
+ key(actions,'Annuleren',()=>close(false)).className='wide'
+ const mode=key(actions,'éëï',()=>{accents=!accents;letters()},'Accenten wisselen')
+ key(actions,'-',()=>add('-'),'Koppelteken')
+ key(actions,"'",()=>add("'"),'Apostrof')
+ key(actions,'Spatie',()=>add(' ')).className='wide'
+ const confirm=key(actions,'Bevestigen',()=>close(true))
+ confirm.className='wide'
+ board.onkeydown=e=>{
+ if(e.key==='Escape')close(false)
+ }
+ letters()
+ update()
+ top.firstChild.focus()
+}
+function chooseCharacter(selected,commit){
+ const form=document.querySelector('#childForm')
+ const heading=screenBox.querySelector('header')
+ const original=heading.innerHTML
+ heading.innerHTML='<button aria-label="Terug">‹</button>Kies je figuurtje<span></span>'
+ form.hidden=true
+ const choices=document.createElement('div')
+ choices.className='players characters'
+ const controls=document.createElement('div')
+ controls.className='playerNav characterNav'
+ controls.innerHTML='<button aria-label="Vorige figuurtjes">‹</button><button>Opslaan</button><button aria-label="Volgende figuurtjes">›</button>'
+ const [prev,confirm,next]=controls.children
+ screenBox.append(choices,controls)
+ const size=3
+ let start=Math.floor((selected??0)/size)*size
+ function render(){
+ choices.replaceChildren()
+ prev.disabled=start===0
+ next.disabled=start+size>=names.length
+ confirm.disabled=selected===null||selected<start||selected>=start+size
+ heading.lastElementChild.textContent=(start/size+1)+' / '+Math.ceil(names.length/size)
+ names.slice(start,start+size).forEach((name,i)=>{
+ const index=start+i
+ const button=document.createElement('button')
+ button.innerHTML='<span class="portrait">'+buddy('wave',index)+'</span><span>'+name+'</span>'
+ button.setAttribute('aria-pressed',String(selected===index))
+ button.onclick=()=>{
+ selected=index
+ playFriend(index)
+ for(const item of choices.children)item.setAttribute('aria-pressed',String(item===button))
+ confirm.disabled=false
+ }
+ choices.append(button)
+ })
+ choices.children[confirm.disabled?0:selected-start].focus()
+ }
+ prev.onclick=()=>{start-=size;render()}
+ next.onclick=()=>{start+=size;render()}
+ heading.querySelector('button').onclick=()=>{
+ choices.remove()
+ controls.remove()
+ heading.innerHTML=original
+ form.hidden=false
+ form.querySelector('button').focus()
+ }
+ confirm.onclick=()=>{if(!confirm.disabled)commit(selected)}
+ render()
+}
+function editProfile(create){
+ const current=profiles[active]
+ const firstProfile=!create&&!current.name
+ const title=firstProfile?'<header class="profiles" style="justify-content:center">Maak je eerste profiel</header>':'<header class="profiles"><button aria-label="Terug" onclick="settings()">‹</button>'+(create?'Nieuw profiel':'Profiel wijzigen')+'<button aria-label="Sluiten" onclick="home(0)">×</button></header>'
+ show(title+'<form id="childForm"><label for="childName">Voornaam of bijnaam</label><input id="childName" inputmode="none" placeholder="Tik om te typen" maxlength="18" autocomplete="off" aria-describedby="hint"><small id="hint">Gebruik maximaal 18 tekens.</small>'+(create||firstProfile?'<label for="years">Leeftijd</label><select id="years">'+[2,3,4,5,6].map(n=>'<option value="'+n+'">'+n+' jaar</option>').join('')+'</select>':'')+'<button>Kies je figuurtje ›</button></form>')
+ const input=document.querySelector('#childName')
+ input.onclick=()=>nameKeyboard(input)
+ if(firstProfile)document.querySelector("#years").value=String(age)
+ if(!create)input.value=current.name
+ input.focus()
+ input.form.onsubmit=e=>{
+ e.preventDefault()
+ const name=input.value.trim().normalize('NFC')
+ const hint=document.querySelector('#hint')
+ if(!validName(name)){hint.textContent='Vul een naam in met letters, spaties, apostrof of koppelteken.';input.focus();return}
+ if(profiles.some((p,i)=>(create||i!==active)&&p.name.toLowerCase()===name.toLowerCase())){
+ hint.textContent='Deze naam bestaat al. Kies een andere naam.';input.focus();return
+ }
+ const years=create||firstProfile?Number(document.querySelector('#years').value):age
+ if(![2,3,4,5,6].includes(years))return
+ chooseCharacter(create||firstProfile?null:current.character,character=>{
+ if(create){
+ profiles.push({...newProfile(name,years),character})
+ useProfile(profiles.length-1)
+ }else{
+ current.name=name
+ current.character=character
+ if(years!==age)changeAge(years)
+ }
+ save()
+ if(firstProfile)home(0)
+ else settings()
+ })
+ }
+}
+function progressReport(index=active,category=0){
+ show('<header class="profiles"><button aria-label="Terug" onclick="settings()">‹</button>Voortgang<button aria-label="Sluiten" onclick="home(0)">×</button></header><div class="delayRow"><select aria-label="Kind" id="reportChild"></select><select aria-label="Categorie" id="category"></select></div><table class="progressTable"><thead><tr><th>Spel</th><th>Niveau</th><th>Sterren</th><th>Rondes</th><th>Nu</th><th>Direct goed</th></tr></thead><tbody></tbody></table><small>Tik op een spel om het aan te passen. Score over max. 10 opdrachten.</small>')
+ const select=document.querySelector('#reportChild'),group=document.querySelector('#category')
+ profiles.forEach(c=>select.add(new Option(c.name+' · '+c.age+' jaar')))
+ groups.forEach(n=>group.add(new Option(n)))
+ select.selectedIndex=index;group.selectedIndex=category
+ select.onchange=group.onchange=()=>progressReport(select.selectedIndex,group.selectedIndex)
+ const child=profiles[index]
+ const body=screenBox.querySelector('tbody')
+ for(let i=category*4;i<category*4+4;i++){
+ const s=child.skills[i],n=s.results.length
+ const row=body.insertRow()
+ row.innerHTML='<th><button>'+games[i]+' ›</button></th><td>'+(s.enabled?s.level+1:'Uit')+'</td><td>'+child.stars[i]+'</td><td>'+s.rounds+'</td><td>'+s.done+'/'+roundSize(child,i)+'</td><td>'+(n?score(s)+'/'+n:'—')+(n===10?(score(s)>=9?' · sterk':score(s)<6?' · hulp':''):'')+'</td>'
+ row.querySelector('button').onclick=()=>gameSettings(index,i)
+ }
+}
+function gameSettings(index,i){
+ const child=profiles[index],s=child.skills[i],n=s.results.length
+ const back=()=>progressReport(index,Math.floor(i/4))
+ const assessment=n===0?'Nog niet beoordeeld':n<10?'Nog '+(10-n)+' opdrachten tot de eerste beoordeling':score(s)>=9?'Sterk':score(s)<6?'Extra hulp aanbevolen':'Goed op weg'
+ show('<header class="profiles"><button id="back" aria-label="Terug">‹</button>'+games[i]+'<button id="done" aria-label="Klaar">✓</button></header><small id="who"></small><small>'+assessment+(n?' · '+Math.round(100*score(s)/n)+'% direct goed':'')+' · '+child.stars[i]+' ★</small><nav>'+stages.map(l=>'<button aria-pressed="'+(l===s.level)+'">'+(l+1)+'</button>').join('')+'</nav><small>Niveau 1–5 · Aanbevolen vanaf '+fromAge[i]+' jaar</small><div class="row switches"><button id="enabled">Spel '+(s.enabled?'aan':'uit')+'</button><button id="adapt">Meegroeien '+(s.auto?'aan':'uit')+'</button></div><button id="reset" style="font-size:3cqw">Voortgang wissen…</button>')
+ const who=document.querySelector('#who')
+ who.textContent=child.name+' · '+child.age+' jaar'
+ document.querySelector('#back').onclick=document.querySelector('#done').onclick=back
+ function refresh(){save();gameSettings(index,i)}
+ screenBox.querySelectorAll('nav button').forEach((b,l)=>b.onclick=()=>{s.level=l;s.batch=0;refresh()})
+ document.querySelector('#enabled').onclick=()=>{
+ if(s.enabled&&child.skills.filter(v=>v.enabled).length===1){who.textContent='Laat minstens één spel aan.';return}
+ s.enabled=!s.enabled;refresh()
+ }
+ document.querySelector('#adapt').onclick=()=>{s.auto=!s.auto;s.batch=0;child.auto=child.skills.every(item=>item.auto);if(index===active)auto=child.auto;refresh()}
+ document.querySelector('#reset').onclick=()=>{
+ show('<header class="profiles">Voortgang wissen?</header><div id="confirmName" class="row"></div><small>Alle sterren, scores en rondes van dit spel verdwijnen.</small><nav><button>Annuleren</button><button>Wissen</button></nav>')
+ document.querySelector('#confirmName').textContent=child.name+' · '+games[i]
+ const [cancel,clear]=screenBox.querySelectorAll('nav button')
+ cancel.onclick=()=>gameSettings(index,i)
+ clear.onclick=()=>{
+ child.stars[i]=0;child.missed[i]=false
+ Object.assign(s,{cards:[],recent:[],results:[],done:0,rounds:0,batch:0,level:child.age-2})
+ refresh()
+ }
+ }
+}
+function settings(){
+ show('<header><button aria-label="Start" onclick="home(0)">'+icon('huis')+'</button>Ouderinstellingen<button aria-label="Klaar" onclick="parents()">✓</button></header><div class="profileActions"><button id="manage" onclick="profiles[active].name?profileList():editProfile(false)"></button><button onclick="progressReport()">Voortgang</button></div><nav>'+[2,3,4,5,6].map(n=>'<button aria-pressed="'+(age===n)+'" onclick="if(age!=='+n+'){changeAge('+n+');save();settings()}">'+n+' jaar</button>').join('')+'</nav><small>Leeftijd bepaalt het startniveau en herstelt het spelaanbod.</small><div class="row switches">'+['Geluid','Meegroeien'].map((n,i)=>'<button aria-pressed="'+[sound,auto][i]+'" onclick="toggle('+i+')">'+n+'<br>'+(i===1&&!auto&&profiles[active].skills.some(item=>item.auto)?'Deels':[sound,auto][i]?'Aan':'Uit')+'</button>').join('')+'</div><small>Meegroeien geldt voor alle spellen. Pas ze apart aan bij Voortgang.</small><div class="delayRow"><label for="delay">Slaapstand na</label><select id="delay">'+sleepOptions.map(n=>'<option value="'+n+'" '+(n===sleepMinutes?'selected':'')+'>'+n+' min</option>').join('')+'</select><label for="clickVolume">Stemvolume</label><select id="clickVolume">'+[['Uit',0],['Heel zacht',4],['Zacht',1],['Normaal',2],['Luider',3]].map(([n,i])=>'<option value="'+i+'" '+(clickVolume===i?'selected':'')+'>'+n+'</option>').join('')+'</select></div>')
+ const child=profiles[active]
+ document.querySelector('#manage').textContent=(child.name?'Profielen › '+child.name:'Eerste profiel een naam geven')+' · '+child.stars.reduce((sum,n)=>sum+n,0)+' ★'
+ document.querySelector('#clickVolume').onchange=e=>{
+ const value=Number(e.target.value)
+ if(![0,1,2,3,4].includes(value))return
+ clickVolume=value
+ save()
+ prepareAudio()
+ stopSound()
+ playFriend()
+ }
+ document.querySelector('#delay').onchange=e=>{
+ const minutes=Number(e.target.value)
+ if(!sleepOptions.includes(minutes))return
+ sleepMinutes=minutes
+ save()
+ resetIdle()
+ }
+}
+function toggle(i){
+ if(i===0){
+ sound=!sound
+ if(sound){prepareAudio();tone(true)}
+ else stopSound()
+ }
+ if(i===1){auto=!auto;for(const s of profiles[active].skills){s.auto=auto;s.batch=0}}
+ save();settings()
+}
+function header(title){
+ const total=roundSize(profiles[active],game)
+ const path=repeat(total,k=>'<i class="'+(k<round?'got':k===round?'now':'')+'">'+icon('ster')+'</i>')
+ return '<header class="playbar"><button aria-label="Start" onclick="home()">'+icon('huis')+'</button><span id="title"'+(title.replace(/<[^>]*>/g,'').length>22?' class="long"':'')+'>'+title+'</span><small class="path" aria-label="Ronde '+(round+1)+' van '+total+'">'+path+'</small><svg class="sunny" aria-hidden="true" viewBox="-72 -72 144 144">'+sunArt()+'</svg>'+moon+'</header>'}
+function start(i){
+ const child=profiles[active]
+ if(!child.skills[i]?.enabled)return
+ game=i;page=Math.floor(available().indexOf(i)/4)
+ errors=Number(child.missed[i]);round=child.skills[i].done
+ play()
+}
+const shapes=['cirkel','driehoek','vierkant','ruit','ster','hart']
+const pictures=[...shapes,'appel','maan','zon']
+const words=['kat','zon','vis','bal','maan','huis','boot','boom','ster','hart','bloem','appel','beer','koe','kip','haas','muis','hond','ei','peer','pan','kam','sok','bel','zak','hoed','tak','bot','gras','kaas','nest','hok','slot','regen','wortel','kuiken']
+const rhymes={kat:'mat',zon:'ton',vis:'mis',bal:'val',maan:'baan',huis:'muis',boot:'noot',boom:'room',ster:'ver',hart:'zwart',bloem:'zoem',kip:'lip',beer:'peer',sok:'hok',kam:'lam',tak:'zak'}
+const countChoices=()=>Math.max(2,[2,3,3,4,4][level]-(support()?1:0))
+// Keep a short history per child and game. Reserve a second slot for independent artwork.
+function fresh(pool,slot=0){
+ const skill=profiles[active].skills[game]
+ if(!Array.isArray(skill.recent))skill.recent=[]
+ const history=Array.isArray(skill.recent[slot])?skill.recent[slot]:[]
+ const keys=pool.map(value=>JSON.stringify(value))
+ let candidates=keys.map((_,i)=>i)
+ for(const key of history.slice(0,Math.min(4,Math.max(1,pool.length-2)))){
+ const remaining=candidates.filter(i=>keys[i]!==key)
+ if(!remaining.length)break
+ candidates=remaining
+ }
+ const i=pick(candidates)
+ skill.recent[slot]=[keys[i],...history.filter(k=>typeof k==='string'&&k.length<100&&k!==keys[i]).slice(0,3)]
+ return pool[i]
+}
+function range(count,first=0){return Array.from({length:count},(_,i)=>i+first)}
+function variedList(pool){
+ const first=fresh(pool)
+ return [first,...shuffle(pool.filter(n=>n!==first))]
+}
+function choose(pool,correct){
+ answer=correct
+ return shuffle([correct,...shuffle(pool.filter(x=>x!==correct)).slice(0,countChoices()-1)])
+}
+function dots(n){
+ if(n===0)return '0'
+ const cols=Math.min(n,5),rows=Math.ceil(n/5)
+ return '<svg class="dots" aria-hidden="true" viewBox="0 0 '+cols*22+' '+Math.max(rows,2)*22+'">'+Array.from({length:n},(_,i)=>'<circle fill="currentColor" cx="'+(11+i%5*22)+'" cy="'+(11+Math.floor(i/5)*22+(rows===1?11:0))+'" r="9"/>').join('')+'</svg>'
+}
+function sequence(items,label,picture=''){
+ let pos=0
+ const mixed=shuffle(items.map((_,i)=>i))
+ if(mixed.every((n,i)=>n===i))mixed.reverse()
+ show(header(label)+'<div class="row">'+companion('point')+picture+'<div class="lineup" id="order" style="--n:'+items.length+'"></div></div><div class="row">'+mixed.map(i=>'<button class="step">'+items[i]+'</button>').join('')+'</div>')
+ function update(){document.querySelector('#order').innerHTML=items.map((n,i)=>'<span class="slot">'+(i<pos?n:i===pos?'?':'')+'</span>').join('')}
+ update()
+ screenBox.querySelectorAll('.step').forEach((b,i)=>b.onclick=()=>{
+ const correct=items[mixed[i]]===items[pos]
+ tone(correct)
+ if(!correct){document.querySelector('#order').children[pos].innerHTML=items[pos];return}
+ b.disabled=true;b.className='step chosen'
+ if(++pos===items.length)return success()
+ update()
+ })
+}
+function maze(){
+ const count=countChoices(),correct=fresh(range(count))
+ const gap=300/count
+ const routes=Array.from({length:count},(_,i)=>{
+ const x=gap*(i+.5),turn=pick([-18,-12,12,18])
+ const colour=['#e08a1e','#14a08f','#d9506f','#8662d6'][i%4]
+ return '<g stroke="'+colour+'"><path d="M'+x+' 132v-30h'+turn+'V70h'+(-turn)+'V'+(i===correct?24:46)+(i===correct?'H150':'')+'"/>'+(i===correct?'':'<path d="M'+(x-9)+' 46h18" stroke="#c0453c" stroke-width="5"/>')+'</g><circle cx="'+x+'" cy="132" r="7" fill="'+colour+'" stroke="#fff" stroke-width="2"/><text x="'+x+'" y="135.5" font-size="10" font-weight="800" text-anchor="middle" fill="#fff" stroke="none">'+(i+1)+'</text>'
+ })
+ show(header('Welke weg leidt naar de ster?')+'<div class="maze"><svg viewBox="0 -2 300 144" preserveAspectRatio="none" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round">'+routes.join('')+'<g transform="translate(135 4) scale(.3)" fill="#ffcf39" stroke="#264877" stroke-width="9">'+paths.ster+'</g></svg></div><div class="row answers">'+routes.map((_,i)=>'<button aria-label="Pad '+(i+1)+'"><b class="mazeNo">'+(i+1)+'</b></button>').join('')+'</div>')
+ answer=correct
+ screenBox.querySelectorAll('.answers button').forEach((b,i)=>b.onclick=()=>check(i,b))
+}
+function extraGame(){
+ const art=n=>'<span class="art">'+icon(n)+'</span>'
+ let question,visual,options,render=icon
+ const animal=[16,17,18].includes(game)?fresh(animals):null
+ if([16,17].includes(game)){
+ question=game===16?'Zoek hetzelfde dier':game===17?'Van wie is de schaduw?':'Zoek het kleintje'
+ options=choose(animals,animal)
+ visual=art(animal)
+ if(game===17)visual='<span class="shadow">'+visual+'</span>'
+ }else if(game===19){
+ question='Zoek het kleintje'
+ const parent=fresh(['kip','kat','hond','haas','beer','koe'])
+ const baby=parent==='kip'?'kuiken':parent
+ options=choose(['kuiken','kat','hond','haas','beer','koe'],baby)
+ visual=art(parent)+' → ?'
+ render=n=>'<span class="baby">'+icon(n)+'</span>'
+ }else if(game===18){
+ const big=pick([true,false])
+ question='Welke is even groot?'
+ options=shuffle([6.5,13]);answer=big?13:6.5
+ visual='<span class="sizeExample" style="font-size:'+answer+'cqw">'+icon(animal)+'</span>'
+ render=n=>'<span style="font-size:'+n+'cqw">'+icon(animal)+'</span>'
+ }else if(game>=20&&game<=22){
+ const pairs=[
+ [['regen','paraplu'],['slot','sleutel'],['kip','ei'],['spruit','bloem'],['boot','vijver']],
+ [['haas','wortel'],['koe','gras'],['muis','kaas'],['hond','bot']],
+ [['vis','vijver'],['hond','hok'],['kuiken','nest']]
+ ][game-20]
+ const [source,target]=fresh(pairs)
+ question=['Wat hoort samen?','Wat lust dit dier?','Waar woont dit dier?'][game-20]
+ visual=art(source)+' → ?'
+ options=choose(pairs.map(p=>p[1]),target)
+ }else if(game===23){
+ const items=variedList(pictures).slice(0,level+2)
+ const different=fresh(items,1)
+ question='Wat is veranderd?'
+ visual='<div class="compare"><div>'+items.map(icon).join('')+'</div><div>'+items.map(n=>icon(n===different?'kat':n)).join('')+'</div></div>'
+ options=choose(items,different)
+ }else if(game===24){
+ const story=fresh([['zaad','spruit','bloem'],['ei','kuiken','kip'],['heel','hap','klokhuis'],['klein','halfvol','vol']])
+ return sequence(story.map(icon),story[0]==='klein'?'Blaas de ballon op':story[0]==='heel'?'Eet de appel op':'Wat komt eerst?')
+ }else if(game===25)return maze()
+ else if(game===26){
+ const name=profiles[active].name.toUpperCase()
+ const letters=[...name].filter(c=>/\p{L}/u.test(c))
+ const target=fresh([...new Set(letters)])
+ options=choose([...new Set([...letters,...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'])],target)
+ question='Zoek de onderstreepte letter'
+ visual='<span class="namePuzzle">'+[...name].map(c=>c===target?'<u>'+c+'</u>':c).join('')+'</span>'
+ render=String
+ }else if(game===27){
+ const more=level<=2||pick([true,false])
+ question=more?'Waar zijn er meer?':'Waar zijn er minder?'
+ const count=level<3?2:3
+ const pool=range(level<3?5:10,1)
+ const edge=fresh(more?pool.slice(count-1):pool.slice(0,1-count))
+ options=shuffle([edge,...shuffle(pool.filter(n=>more?n<edge:n>edge)).slice(0,count-1)])
+ answer=more?Math.max(...options):Math.min(...options)
+ visual=more?'● → ●●●':'●●● → ●'
+ render=dots
+ }else if(game===28){
+ const target=fresh(['vis','sleutel','wortel','sok','tak'])
+ visual=art(target)+' ┊ ?'
+ question='Zoek het spiegelbeeld'
+ answer=180;options=shuffle([0,180,90,270].slice(0,countChoices()))
+ render=n=>'<span class="mirror" style="transform:'+(n===180?'scaleX(-1)':'rotate('+n+'deg)')+'">'+icon(target)+'</span>'
+ }else if(game===29){
+ const letter=fresh([...new Set(words.join(""))])
+ question='Zoek de letter '+letter.toUpperCase()
+ visual=letter.toUpperCase()
+ options=choose([...'abcdefghijklmnopqrstuvwxyz'],letter);render=String
+ }else if(game===30){
+ const word=fresh(words.filter(w=>w.length<=(level===4?5:3)))
+ return sequence([...word],level<4||support()?'Maak het woord: '+word:'Maak het woord','<span class="picture wordPicture">'+icon(word)+'</span>')
+ }else{
+ if(level===4&&round===3){
+ const n=fresh(range(9,2),1)
+ const pairs=Array.from({length:Math.ceil(n/2)},(_,i)=>'<span>'+(2*i+1<n?'●●':'●')+'</span>').join('')
+ answer=n%2?'Oneven':'Even'
+ return ask('Zijn alle stippen per twee?','<div class="parity">'+n+pairs+'</div>',['Even','Oneven'],n=>'<span style="font-size:3cqw">'+(n==='Even'?'●●':'●● ●')+' '+n+'</span>')
+ }
+ const total=fresh(range(level<4?4:9,2))
+ const part=1+Math.floor(Math.random()*(total-1))
+ question='Splits '+total+' in twee groepjes'
+ visual='<span class="split">'+dots(total)+'<br>'+part+' + ?</span>'
+ options=choose(Array.from({length:total+1},(_,i)=>i),total-part)
+ render=String
+ }
+ ask(question,visual,options,render)
+}
+function support(){
+ const s=profiles[active].skills[game]
+ return s.results.length===10&&score(s)<6
+}
+function guide(buttons,values){
+ if(age!==2)return
+ if(profiles[active].stars[game]||errors)return
+ const target=buttons[values.indexOf(answer)]
+ if(!target)return
+ target.classList.add('guide')
+ target.setAttribute('aria-description','Voorbeeld. Tik hier.')
+}
+function ask(question,visual,options,render){
+ const big=visual===null||game===18
+ show(header(question)+'<div class="row'+(visual===null?' solo':'')+'">'+companion('point')+(visual===null?'':'<div class="task">'+visual+'</div>')+'</div><div class="row answers'+(big?' big':'')+'">'+options.map((n,i)=>'<button aria-label="'+([10,11,18,28].includes(game)?'Keuze '+(i+1):n)+'">'+render(n)+'</button>').join('')+'</div>')
+ const buttons=screenBox.querySelectorAll('.answers button')
+ buttons.forEach((b,i)=>b.onclick=()=>check(options[i],b))
+ guide(buttons,options)
+}
+function play(){
+ makeQuestion()
+ save()
+}
+function makeQuestion(){
+ level=profiles[active].skills[game].level
+ if(game>=16)return extraGame()
+ first=null;matched=0
+ if(game===14)return missingPicture()
+ if(game===15)return inOrder()
+ if(game===3)return memory()
+ if(game===2)return searchGame()
+ let options,question,visual,render=String
+ const max=[2,3,5,10,20][level]
+ const pool=words.filter(w=>w.length<=([3,3,4,5,7][level]))
+ const word=[4,6,7,10].includes(game)?fresh(pool):null
+ const picture=n=>'<span class="picture">'+icon(n)+'</span>'
+ const symbol=n=>icon(n)
+ if(game===0){
+ const n=fresh(range(max,1))
+ const [object,plural]=fresh([['appel','appels'],['peer','peren'],['bloem','bloemen'],['ster','sterren'],['bal','ballen'],['hart','hartjes'],['vis','vissen']],1)
+ options=choose(Array.from({length:max},(_,i)=>i+1),n).sort((a,b)=>a-b)
+ question='Hoeveel '+plural+' zie je?'
+ visual='<div class="objects" style="grid-template-columns:repeat('+Math.min(n,5)+',1em);font-size:'+(n<=3?17:n>15?6.6:n>10?8:10)+'cqw">'+icon(object).repeat(n)+'</div>'
+ if(level<2)render=x=>'●'.repeat(x)
+ }else if(game===1){
+ const forms=shapes.slice(0,3+level)
+ options=choose(forms,fresh(forms));render=symbol
+ question='Welke vorm is hetzelfde?';visual=picture(answer)
+ }else if(game===4){
+ question='Zoek het juiste plaatje'
+ options=choose(pool,word);render=symbol
+ visual=level<4||support()?picture(word)+'<span class="word">'+word+'</span>':word
+ if(level===4&&round%2&&!support())visual='<span class="word">Ik zie '+(['huis','hart','gras','ei','hok','slot'].includes(word)?'het ':'de ')+word+'.</span>'
+ }else if(game===5){
+ const set=Object.keys(rhymes).filter(n=>level>=4||paths[rhymes[n]])
+ const target=fresh(set)
+ const list=set.map(n=>rhymes[n])
+ options=choose(list,rhymes[target])
+ question='Wat rijmt op '+target+'?'
+ const hint=n=>(paths[n]?icon(n):'')+'<span>'+n[0]+'<u>'+n.slice(1)+'</u></span>'
+ if(level<4||support())render=n=>'<span class="rhyme">'+hint(n)+'</span>'
+ visual=picture(target)+'<span class="word">'+target+'</span>'
+ }else if(game===6||game===7){
+ const index=game===6||level<4||support()?0:Math.floor(Math.random()*word.length)
+ const letter=word[index]
+ options=choose([...new Set(pool.join(''))],letter)
+ question=game===6?'Waarmee begint '+word+'?':'Welke letter mist er?'
+ visual=picture(word)+'<span>'+((game===6||level<2)?word:word.slice(0,index)+'_'+word.slice(index+1))+'</span>'
+ if(level<=2||support())visual=picture(word)+'<span><u>'+word[0]+'</u>'+word.slice(1)+'</span>'
+ if(game===7&&(level<4||support()))visual=picture(word)+'<span class="word">'+word+'<br>_'+word.slice(1)+'</span>'
+ }else if(game===8){
+ const limit=level===4&&profiles[active].skills[game].results.length===10&&score(profiles[active].skills[game])>=9?20:[2,3,3,5,10][level]
+ const [total,part]=fresh(range(limit-1,2).flatMap(n=>range(n-1,1).map(k=>[n,k])))
+ const minus=level>=2&&Math.random()<.5
+ options=choose(Array.from({length:limit+1},(_,i)=>i),minus?total-part:total).sort((a,b)=>a-b)
+ question='Hoeveel is het?'
+ visual=level<4?'<span class="math">'+dots(minus?total:part)+(minus?' − ':' + ')+dots(minus?part:total-part)+'</span>':minus?total+' − '+part:part+' + '+(total-part)
+ if(level<3)render=dots
+ }else if(game===9){
+ const forms=variedList(shapes)
+ const pattern=['010','0101','00100','01201','0112011'][level]
+ const next=[1,0,1,2,2][level]
+ options=choose(forms,forms[next]);render=symbol
+ question='Wat komt hierna?'
+ visual='<span class="series">'+[...pattern].map(i=>icon(forms[i])).join('')+'?</span>'
+ }else if(game===10){
+ const big=level<2||Math.random()<.5
+ question=big?'Welke is het grootst?':'Welke is het kleinst?'
+ options=shuffle([5,15,8,11.5].slice(0,countChoices()))
+ answer=big?15:5
+ visual=null
+ render=n=>'<span style="font-size:'+n+'cqw">'+icon(word)+'</span>'
+ }else if(game===12){
+ const directions=['rechts','links','boven','onder']
+ const angles=[0,180,-90,90]
+ const available=directions.slice(0,level<2?2:4)
+ const target=fresh(available)
+ options=choose(available,target)
+ const arrow=n=>svg('<g transform="rotate('+angles[directions.indexOf(n)]+' 50 50)">'+paths.pijl+'</g>')
+ render=arrow
+ question=level<2?'Welke pijl is hetzelfde?':'Waar staat de ster?'
+ const [x,y]=[[220,125],[30,125],[125,30],[125,220]][directions.indexOf(target)]
+ visual=level<2?'<span class="picture">'+arrow(target)+'</span>':'<svg aria-hidden="true" style="width:30cqw;height:24cqw" viewBox="0 0 250 250" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"><g transform="translate(60 60) scale(1.3)">'+ '<g fill="#ff9672">'+paths.huis+'</g>'+'</g><g transform="translate('+(x-29)+' '+(y-29)+') scale(.58)">'+ '<g fill="#ffcf39">'+paths.ster+'</g></g></svg>'
+ }else if(game===13){
+ const step=level===4?pick([1,2]):1
+ const length=level<2?3:5
+ const startAt=fresh(range([1,1,2,6,10][level],1))
+ const series=Array.from({length},(_,i)=>startAt+i*step)
+ const gap=level<2?fresh([1,2],1):1+Math.floor(Math.random()*(length-2))
+ options=choose(series,series[gap])
+ question='Welk getal ontbreekt?'
+ render=n=>level===0?'●'.repeat(n):n
+ visual='<span style="font-size:5cqw">'+series.map((n,i)=>i===gap?'?':render(n)).join(' · ')+'</span>'
+ }else{
+ const [a,b]=variedList([...pictures,...animals])
+ const count=Math.max(3,level+2)
+ answer=pick(Array.from({length:count},(_,i)=>i))
+ options=Array.from({length:count},(_,i)=>i)
+ question='Welke is anders?';visual=null
+ render=i=>icon(i===answer?a:b)
+ }
+ ask(question,visual,options,render)
+}
+function missingPicture(){
+ const items=variedList(pictures).slice(0,level+2)
+ const missing=fresh(items,1)
+ const line=hide=>'<div class="row">'+companion(hide?'think':'point')+'<div class="lineup" style="--n:'+items.length+'">'+items.map(n=>hide&&n===missing?'<span class="slot">?</span>':icon(n)).join('')+'</div></div>'
+ function reveal(){
+ show(header('Onthoud de plaatjes')+line(false)+'<button id="ready">Ik ben klaar</button>')
+ document.querySelector('#ready').onclick=guess
+ }
+ function guess(){
+ const options=choose(pictures.filter(n=>n===missing||!items.includes(n)),missing)
+ show(header('Wat is weg?')+line(true)+'<div class="row answers">'+options.map(n=>'<button aria-label="'+n+'">'+icon(n)+'</button>').join('')+'</div><button id="again" style="font-size:3cqw">Nog eens kijken</button>')
+ screenBox.querySelectorAll('.answers button').forEach((b,i)=>b.onclick=()=>check(options[i],b))
+ document.querySelector('#again').onclick=reveal
+ }
+ reveal()
+}
+function inOrder(){
+ const count=level+2
+ const base=fresh(range([1,1,2,6,15][level]))
+ const numbers=Array.from({length:count},(_,i)=>base+i+1)
+ const reverse=level===4&&Math.random()<.5
+ if(reverse)numbers.reverse()
+ const mixed=level<2?fresh(level===0?[[2,1],[1,2]]:[[2,1,3],[3,1,2],[3,2,1],[1,3,2],[2,3,1]],1):shuffle([...numbers])
+ if(level>=2&&mixed.every((n,i)=>n===numbers[i]))mixed.reverse()
+ let index=0
+ const label=n=>level<2?'●'.repeat(n):n
+ show(header(reverse?'Van groot naar klein ↓':'Van klein naar groot ↑')+'<div class="row">'+companion('point')+'<div class="lineup" id="order" style="--n:'+mixed.length+'"></div></div><div class="row">'+mixed.map(n=>'<button class="step">'+label(n)+'</button>').join('')+'</div>')
+ const update=()=>document.querySelector('#order').innerHTML=numbers.map((n,i)=>'<span class="slot">'+(i<index?label(n):i===index?'?':'')+'</span>').join('')
+ update()
+ screenBox.querySelectorAll('.step').forEach((b,i)=>b.onclick=()=>{
+ const correct=mixed[i]===numbers[index]
+ tone(correct)
+ if(!correct){document.querySelector('#title').textContent=reverse?'Eerst het grootste':'Eerst het kleinste';return}
+ b.disabled=true;b.className='step chosen'
+ if(++index===count)return success()
+ update()
+ })
+}
+function check(value,b){
+ tone(value===answer);if(value===answer){b.classList.add('right');return success()}
+ b.disabled=true;b.style.opacity=.32
+ b.style.borderStyle='dashed'
+ b.setAttribute('aria-label','Probeer opnieuw')
+ const counter=screenBox.querySelector('#title')
+ if(counter&&!counter.querySelector('.retry'))counter.insertAdjacentHTML('beforeend','<span class="retry" role="status">Probeer nog eens</span>')
+ const mascot=screenBox.querySelector('.companion')
+ if(mascot)mascot.outerHTML=companion('think')
+ if(game===0)screenBox.querySelectorAll('.objects svg').forEach((s,i)=>!s.querySelector('text')&&s.insertAdjacentHTML('beforeend','<text x="50" y="74" text-anchor="middle" stroke="white" stroke-width="5" paint-order="stroke" fill="#192f54" font-size="42">'+(i+1)+'</text>'))
+}
+function grid(count){return '<div class="grid '+(count>12?'dense':'')+'" style="grid-template-columns:repeat('+(count<=4?2:count===6?3:4)+',1fr)">'+Array.from({length:count},()=>'<button></button>').join('')+'</div>'}
+function searchGame(){
+ const list=variedList([...pictures,...animals]),count=[2,4,6,8,12][level]
+ answer=list.shift()
+ const choices=shuffle([answer,...Array.from({length:count-1},(_,i)=>list[i%list.length])])
+ const article=['hart','vierkant'].includes(answer)?'het ':'de '
+ show(header('Zoek '+article+icon(answer))+'<div class="row gridrow">'+companion('point')+grid(count)+'</div>')
+ guide(screenBox.querySelectorAll('.grid button'),choices)
+ screenBox.querySelectorAll('.grid button').forEach((b,i)=>{b.innerHTML=icon(choices[i]);b.ariaLabel=choices[i];b.onclick=()=>check(choices[i],b)})
+}
+function memory(){
+ const size=[2,2,3,4,6][level]
+ const pool=[...pictures,...animals]
+ const skill=profiles[active].skills[game]
+ const previous=Array.isArray(skill.cards)?skill.cards:[]
+ const pairs=shuffle(pool.filter(n=>!previous.includes(n))).slice(0,size)
+ if(pairs.length<size)pairs.push(...shuffle(pool.filter(n=>!pairs.includes(n))).slice(0,size-pairs.length))
+ skill.cards=pairs
+ deck=shuffle([...pairs,...pairs])
+ show(header('Zoek twee dezelfde')+'<div class="row gridrow">'+companion('point')+grid(deck.length)+'</div>')
+ const cards=[...screenBox.querySelectorAll('.grid button')]
+ function hide(i){cards[i].innerHTML=icon('ster');cards[i].classList.add('back');cards[i].classList.remove('flip');cards[i].ariaLabel='Kaart '+(i+1);cards[i].disabled=false}
+ cards.forEach((b,i)=>{
+ hide(i)
+ b.onclick=()=>{
+ if(first===-1)return
+ b.disabled=true;b.classList.remove('back');b.classList.add('flip');b.innerHTML=icon(deck[i]);b.ariaLabel=deck[i]
+ if(first===null){first=i;return}
+ const prev=first
+ if(deck[prev]===deck[i]){
+ first=null;matched+=2
+ for(const card of [b,cards[prev]])card.className='chosen'
+ tone(true);if(matched===deck.length)timer=setTimeout(success,700)
+ }else{
+ tone(false);first=-1;document.querySelector('#title').textContent='Probeer nog eens'
+ timer=setTimeout(()=>{hide(prev);hide(i);first=null;document.querySelector('#title').textContent='Zoek twee dezelfde'},1400)
+ }
+ }
+ })
+}
+function success(){
+ const end=round+1===roundSize(profiles[active],game)
+ const child=profiles[active]
+ child.stars[game]++
+ const s=child.skills[game]
+ if(!screenBox.querySelector('.guide')){
+ s.results=[...s.results,!errors].slice(-10)
+ s.batch=(s.batch+1)%10
+ adjust(s)
+ }
+ s.done=end?0:round+1
+ if(end)s.rounds++
+ child.missed[game]=false
+ errors=0
+ save()
+ if(end&&typeof sfx==='function')setTimeout(()=>sfx('fanfare'),350)
+ const total=roundSize(child,game)
+ const message=end?'Goed gedaan, '+child.name+'!':pick(['Goed zo!','Knap gedaan!','Mooi gevonden!','Dat klopt!'])
+ const stars=repeat(total,k=>'<i class="'+(k>round?'off':k===round?'new':'')+'">'+icon('ster')+'</i>')
+ const confetti=end?'<div class="confetti">'+repeat(26,k=>'<i style="left:'+(k*37%100)+'%;background:'+['#ff6946','#ffc83a','#5aa9ff','#5fe08a','#b398ff'][k%5]+';animation-delay:-'+(k*.37%3.2).toFixed(2)+'s"></i>')+'</div>':''
+ show(header(message)+'<div class="party">'+confetti+companion('jump')+'<h2>'+message+'</h2><div class="bigstars">'+stars+'</div><div class="row answers">'+(end?'<button onclick="start(game)">Nog eens</button><button onclick="home()">'+icon('huis')+' Naar huis</button>':'<button onclick="round++;play()">Volgende '+icon('pijl')+'</button>')+'</div></div>')
+ screenBox.querySelector('#title').textContent=end?'Ronde klaar!':'Goed zo!'
+ if(end){const p=screenBox.querySelector('.path');p.querySelectorAll('i').forEach(i=>i.className='got')}
+}
+home(0)
+resetIdle()
+watchBattery()
+</script>
+<script src="src/main/assets/geluid.js"></script>
+<script src="src/main/assets/spelhal.js"></script>
+<script src="src/main/assets/schrijven.js"></script>
+<script src="src/main/assets/apps.js"></script>
+<script src="src/main/assets/kleuren.js"></script></html>

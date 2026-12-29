@@ -1,0 +1,13 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+__pycache__/
+*.apk
+*.aab
+# Sleutel voor releases: nooit publiceren
+keystore.properties
+*.jks
+*.keystore

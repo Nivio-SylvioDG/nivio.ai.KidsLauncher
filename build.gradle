@@ -1,0 +1,43 @@
+plugins { id 'com.android.application' version '8.9.1' }
+
+android {
+    namespace 'app.kidslauncher'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.kidslauncher'
+        minSdk 31
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    // Releases worden ondertekend als keystore.properties bestaat; dat bestand staat in .gitignore.
+    def sleutel = rootProject.file('keystore.properties')
+    if (sleutel.exists()) {
+        def p = new Properties()
+        sleutel.withInputStream { p.load(it) }
+        signingConfigs {
+            release {
+                storeFile rootProject.file(p['storeFile'])
+                storePassword p['storePassword']
+                keyAlias p['keyAlias']
+                keyPassword p['keyPassword']
+            }
+        }
+        buildTypes.release.signingConfig signingConfigs.release
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main.assets.srcDir layout.buildDirectory.dir('games')
+}
+
+tasks.register('gameAssets', Copy) {
+    from('index.html')
+    into layout.buildDirectory.dir('games')
+}
+preBuild.dependsOn gameAssets
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}
