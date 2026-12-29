@@ -20,6 +20,10 @@ python3 scripts/test.py   # browser tests, needs Chrome; set CHROME=/path/to/chr
 
 You can also open `index.html` in Chrome to try the games. Time limits and apps only work on a device.
 
+## Download
+
+> **The APK under Releases has no official release key.** It is signed with the standard Android debug key, because Android refuses to install unsigned apps. This signature does not prove who made the app. Only download it from this project page and compare the SHA-256 in the release notes, or build it yourself. If a later version uses another key, you must uninstall the old app first, which erases all progress.
+
 ## Set up on a tablet
 
 1. Choose a six-digit parent code and add a child under **Kindprofielen**.

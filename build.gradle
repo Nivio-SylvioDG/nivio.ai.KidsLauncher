@@ -24,6 +24,9 @@ android {
             }
         }
         buildTypes.release.signingConfig signingConfigs.release
+    } else {
+        // Zonder eigen sleutel: de testsleutel van Android, anders is de APK niet te installeren.
+        buildTypes.release.signingConfig signingConfigs.debug
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

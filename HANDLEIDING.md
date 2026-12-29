@@ -11,6 +11,8 @@ Reken op ongeveer tien minuten.
 ### 1. Installeer de app
 Download het APK-bestand van KidsLauncher bij **Releases** op de projectpagina, open het op de tablet en tik op **Installeren**. Vraagt Android om installeren uit deze bron toe te staan, doe dat dan. Je hebt Android 12 of nieuwer nodig.
 
+> **Goed om te weten:** deze versie heeft geen officiële releasesleutel. Android of Play Protect kan daarom een waarschuwing tonen. Download de app alleen van de projectpagina. Bij een latere versie met een andere sleutel moet je de app eerst verwijderen, en dan ben je de voortgang kwijt.
+
 ### 2. Kies een oudercode
 Open KidsLauncher en kies een code van zes cijfers.
 

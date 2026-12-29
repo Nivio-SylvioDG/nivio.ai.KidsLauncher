@@ -89,7 +89,13 @@ De app ondersteunt ook Android-apparaatbeheer (device owner), dat strenger vergr
 
 ## Een release maken
 
-Maak eenmalig een sleutel met `keytool` en zet de gegevens in `keystore.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). Voer daarna `./gradlew assembleRelease` uit. Verhoog bij elke release `versionCode` in `build.gradle`.
+> **De APK bij Releases heeft geen officiële releasesleutel.** Hij is getekend met de standaard testsleutel van Android, omdat Android een app zonder handtekening niet installeert. Die handtekening bewijst niet wie de app gemaakt heeft. Download de APK dus alleen van deze projectpagina en vergelijk de SHA-256 bij de release, of bouw de app zelf.
+>
+> Krijgt een latere versie een andere sleutel, dan moet je de oude app eerst verwijderen. Alle voortgang gaat dan verloren.
+
+`./gradlew assembleRelease` maakt `build/outputs/apk/release/KidsLauncher-release.apk`. Zonder `keystore.properties` gebruikt de bouw de testsleutel van je eigen computer.
+
+**Met een eigen sleutel:** maak eenmalig een sleutel met `keytool` en zet de gegevens in `keystore.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). Verhoog bij elke release `versionCode` in `build.gradle`.
 
 **Bewaar de sleutel veilig en buiten de repository.** Zonder die sleutel kun je geen updates meer uitbrengen.
 
