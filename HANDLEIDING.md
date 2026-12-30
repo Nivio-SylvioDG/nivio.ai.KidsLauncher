@@ -124,3 +124,4 @@ De strengste regel wint altijd.
 - **Privacy:** KidsLauncher heeft geen internettoegang, geen reclame en geen account. Namen, voortgang en tekeningen blijven op de tablet. Voor de apps die je toelaat, gelden hun eigen regels.
 - **Geen reservekopie:** wis je de app of haar gegevens, dan is alles weg.
 - **Geen waterdicht slot:** een niet-toegelaten app kan heel even zichtbaar zijn voor KidsLauncher ingrijpt, en een handig ouder kind kan er misschien omheen. Blijf in de buurt.
+- **Gebruik op eigen risico:** KidsLauncher is gratis en wordt aangeboden zoals het is, zonder garantie. De app vervangt geen toezicht door een volwassene. Voor zover de wet dat toelaat, zijn de makers niet aansprakelijk voor schade, bijvoorbeeld door verloren gegevens, limieten die niet werken of wat je kind in andere apps doet. Lees de [volledige tekst](README.md#geen-garantie-en-aansprakelijkheid).

@@ -99,6 +99,21 @@ De app ondersteunt ook Android-apparaatbeheer (device owner), dat strenger vergr
 
 **Bewaar de sleutel veilig en buiten de repository.** Zonder die sleutel kun je geen updates meer uitbrengen.
 
+## Geen garantie en aansprakelijkheid
+
+KidsLauncher wordt gratis aangeboden **zoals het is ("as is")**, zonder enige garantie. Je gebruikt de app op eigen risico. Voor zover de wet dat toelaat, zijn de makers en bijdragers niet aansprakelijk voor schade door het gebruik of het niet kunnen gebruiken van de app, zoals:
+
+- verlies van voortgang, tekeningen, instellingen of andere gegevens;
+- schade aan of storingen op je toestel, of een toestel waar je niet meer in kunt;
+- een kind dat toch in andere apps, instellingen of op internet terechtkomt, aankopen doet of ongeschikte inhoud ziet;
+- tijdslimieten, bedtijden of blokkeringen die niet of niet op tijd werken;
+- apps, diensten en inhoud van anderen;
+- aangepaste versies die anderen verspreiden.
+
+**De app vervangt geen toezicht door een volwassene** en is geen gecertificeerd beveiligings-, medisch of onderwijsproduct. Er is geen recht op ondersteuning of updates.
+
+Dit is een toelichting bij artikel 15 tot 17 van de [GPL-3.0](LICENSE). Rechten die je volgens de wet altijd hebt, blijven gelden.
+
 ## Licentie
 
 [GPL-3.0-or-later](LICENSE). Je mag KidsLauncher gebruiken, aanpassen en verspreiden. Verspreid je een aangepaste versie, geef dan ook de broncode vrij onder dezelfde licentie.
